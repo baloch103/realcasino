@@ -1,0 +1,39 @@
+@media(max-width:600px){
+
+
+header h1{
+
+    font-size:25px;
+
+}
+
+
+
+.game-card{
+
+    padding:20px;
+
+}
+
+
+
+.slot div{
+
+    width:70px;
+
+    height:70px;
+
+    font-size:35px;
+
+}
+
+
+
+button{
+
+    width:90%;
+
+}
+
+
+}
