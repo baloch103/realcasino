@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lucky Star Casino Demo</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+<h1>⭐ Lucky Star Casino</h1>
+<div class="wallet">
+🪙 Coins:
+<span id="coins">10000</span>
+</div>
+</header>
+
+
+<main>
+
+<section class="game-card">
+
+<h2>🎰 Slot Machine</h2>
+
+<div class="slot">
+
+<div id="slot1">🍒</div>
+<div id="slot2">🍋</div>
+<div id="slot3">⭐</div>
+
+</div>
+
+
+<button onclick="spin()">
+SPIN
+</button>
+
+
+<p id="message">
+Welcome Player!
+</p>
+
+
+</section>
+
+
+<section class="bonus">
+
+<h3>🎁 Daily Bonus</h3>
+
+<button onclick="bonus()">
+Collect Bonus
+</button>
+
+</section>
+
+
+</main>
+
+
+<script src="js/storage.js"></script>
+<script src="js/slot.js"></script>
+<script src="js/app.js"></script>
+
+
+</body>
+</html>
