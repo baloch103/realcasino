@@ -37,21 +37,13 @@
             class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm font-semibold" />
         </div>
         <p id="loginError" class="text-xs text-red-600 font-semibold hidden"></p>
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-orange-200 transition">
+        <button type="button" onclick="handleLoginSubmit()" class="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-orange-200 transition">
           Login to Portal
         </button>
       </form>
 
-      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100 text-[11px] text-slate-600 space-y-1.5">
-        <div class="font-bold text-slate-700">Quick Login Accounts (Default):</div>
-        <div class="grid grid-cols-2 gap-1">
-          <button type="button" onclick="quickFill('Admin','Admin123')" class="text-left px-2 py-1 rounded bg-white border hover:border-orange-400">👑 <b>Admin</b> / Admin123</button>
-          <button type="button" onclick="quickFill('raza','1234')" class="text-left px-2 py-1 rounded bg-white border hover:border-orange-400">👤 <b>raza</b> / 1234</button>
-          <button type="button" onclick="quickFill('faizan1','1234')" class="text-left px-2 py-1 rounded bg-white border hover:border-orange-400">👤 <b>faizan1</b> / 1234</button>
-          <button type="button" onclick="quickFill('imambux','1234')" class="text-left px-2 py-1 rounded bg-white border hover:border-orange-400">👤 <b>imambux</b> / 1234</button>
-          <button type="button" onclick="quickFill('mansoor','1234')" class="text-left px-2 py-1 rounded bg-white border hover:border-orange-400">👤 <b>mansoor</b> / 1234</button>
-          <button type="button" onclick="quickFill('office','1234')" class="text-left px-2 py-1 rounded bg-white border hover:border-orange-400">🏢 <b>office</b> / 1234</button>
-        </div>
+      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100 text-[11px] text-slate-600">
+        Authorized staff only. Enter your assigned Username / RSO ID and Password above.
       </div>
 
       <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
@@ -88,7 +80,7 @@
           class="bg-white text-slate-800 text-xs font-bold px-3 py-2 rounded-xl outline-none shadow-sm" />
         <select id="adminRsoFilter" onchange="onDateOrFilterChange()"
           class="hidden flex-1 min-w-[140px] bg-white text-slate-800 text-xs font-bold px-3 py-2 rounded-xl outline-none shadow-sm">
-          <option value="ALL">All RSOs</option>
+          <option value="ALL">All RSOs (528 Retailers)</option>
         </select>
         <button onclick="syncAllFromSupabase(true)" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-3 py-2 rounded-xl">↻ Sync</button>
       </div>
@@ -96,6 +88,7 @@
 
     <!-- TAB 1: DASHBOARD & DAILY LEDGER -->
     <main id="tab-dashboard" class="p-4 space-y-4">
+      <!-- KPI Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
         <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-100">
           <div class="text-[11px] font-semibold text-slate-500">Franchise Load Provided</div>
@@ -133,6 +126,7 @@
         </div>
       </div>
 
+      <!-- Daily Load Allocation & Franchise Bank Deposit Form -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-extrabold text-slate-800">Daily Load Provided & Bank Cash Deposit</h2>
@@ -163,6 +157,7 @@
         </div>
       </div>
 
+      <!-- RSO-Wise Summary Table -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
         <h3 class="text-sm font-extrabold text-slate-800">RSO-Wise Daily Sheet</h3>
         <div class="overflow-x-auto">
@@ -184,6 +179,7 @@
         </div>
       </div>
 
+      <!-- Today's Visit & Transaction Log -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-extrabold text-slate-800">Daily Visit & Payment Entries</h3>
@@ -225,15 +221,18 @@
           <div>
             <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">Retailer SIM Sold Tracker</span>
             <h2 class="text-base font-extrabold text-slate-900 mt-1">SIMs Sold by Retailers (With Retailer ID)</h2>
+            <p class="text-[11px] text-slate-500">Shows each sold SIM number, Retailer ID (BVS / Number), RSO team, and who marked it sold</p>
           </div>
           <div class="text-right">
             <div class="text-[10px] font-bold text-slate-500 uppercase">Total Sold SIMs</div>
             <div id="simSoldTotalBadge" class="text-lg font-extrabold text-amber-700">0</div>
           </div>
         </div>
+
         <input type="text" id="simSoldSearch" oninput="renderSimSoldReport()"
           placeholder="Search by SIM number, Retailer ID / BVS ID, Number, or RSO..."
           class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold outline-none focus:border-amber-500" />
+
         <div id="simSoldList" class="space-y-2 max-h-80 overflow-y-auto"></div>
       </div>
 
@@ -271,16 +270,17 @@
     <!-- TAB 4: ADMIN & RSO SETTINGS -->
     <main id="tab-admin" class="hidden p-4 space-y-4">
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3">
-        <h2 class="text-sm font-extrabold text-slate-800">Supabase Online Sync</h2>
+        <h2 class="text-sm font-extrabold text-slate-800">Supabase Online Sync & Preloaded List (528 Retailers)</h2>
+        <p class="text-xs text-slate-600">All 528 retailers from your CSV are preloaded. Run the updated v3 SQL script first, then push/sync records with Supabase.</p>
         <div class="flex flex-wrap gap-2">
           <button onclick="pushSeedToSupabase()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
-            ☁ Push Retailers to Supabase
+            ☁ Push All 528 Retailers to Supabase
           </button>
           <button onclick="syncAllFromSupabase(true)" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm">
             ⬇ Pull All Records from Cloud
           </button>
           <button onclick="openSqlModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold">
-            View SQL Table Script
+            View SQL Table Script (v3)
           </button>
         </div>
       </div>
@@ -313,23 +313,26 @@
     </nav>
   </div>
 
-  <!-- MODALS -->
+  <!-- MODAL 1: DAILY VISIT CHECK-IN -->
   <div id="visitModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3.5 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b pb-2.5">
         <div>
           <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">Daily Visit Check-In</span>
           <h3 id="vModalTitle" class="text-base font-extrabold text-slate-900 mt-1">9233...</h3>
-          <p id="vModalSub" class="text-xs text-slate-500">RSO: RAZA</p>
+          <p id="vModalSub" class="text-xs text-slate-500">RSO: RAZA | BVS: UMFDHK...</p>
         </div>
         <button onclick="closeModal('visitModal')" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
       </div>
+
       <input type="hidden" id="vRetailerId" />
       <input type="hidden" id="vEditVisitId" />
+
       <div class="grid grid-cols-2 gap-2.5">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Uload Sent (Rs)</label>
-          <input type="number" id="vLoadAmount" placeholder="e.g. 5000" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none" />
+          <input type="number" id="vLoadAmount" placeholder="e.g. 5000"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:border-orange-500 outline-none" />
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Payment Mode</label>
@@ -339,44 +342,59 @@
           </select>
         </div>
       </div>
+
       <div class="grid grid-cols-2 gap-2.5">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Payment Received (Rs)</label>
-          <input type="number" id="vPayReceived" placeholder="e.g. 5000" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none" />
+          <input type="number" id="vPayReceived" placeholder="e.g. 5000"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:border-emerald-500 outline-none" />
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">SIMs Supplied QTY</label>
-          <input type="number" id="vSimSold" placeholder="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none" />
+          <input type="number" id="vSimSold" placeholder="0"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold outline-none" />
         </div>
       </div>
+
       <div id="vTaggedSimBox" class="hidden bg-amber-50 p-3 rounded-2xl border border-amber-200 space-y-2">
-        <div class="text-[11px] font-extrabold text-amber-900">Retailer Tagged SIMs — Mark Sold</div>
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold text-amber-900">Retailer Tagged SIMs — Mark Sold</span>
+          <span class="text-[10px] text-amber-700 font-semibold">Admin sees in SIM Sold</span>
+        </div>
         <div id="vTaggedSimChips" class="flex flex-wrap gap-1.5"></div>
-        <input type="text" id="vSoldSimNumbers" placeholder="Sold SIM numbers" class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs font-mono outline-none" />
+        <input type="text" id="vSoldSimNumbers" placeholder="Sold SIM numbers (auto-filled when tapped or type manually)"
+          class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs font-mono outline-none" />
       </div>
+
       <div class="bg-indigo-50/70 p-3 rounded-2xl border border-indigo-100 space-y-2">
-        <div class="text-[11px] font-extrabold text-indigo-800">HLR Supply & Payment</div>
+        <div class="text-[11px] font-extrabold text-indigo-800">HLR Supply & Payment (Optional)</div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[10px] font-bold text-indigo-700 mb-1">HLR Given QTY</label>
-            <input type="number" id="vHlrQty" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold outline-none" />
+            <input type="number" id="vHlrQty" placeholder="0"
+              class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold outline-none" />
           </div>
           <div>
             <label class="block text-[10px] font-bold text-indigo-700 mb-1">HLR Payment Amount (Rs)</label>
-            <input type="number" id="vHlrAmount" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold outline-none" />
+            <input type="number" id="vHlrAmount" placeholder="0"
+              class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-white text-xs font-bold outline-none" />
           </div>
         </div>
       </div>
+
       <div>
         <label class="block text-[11px] font-bold text-slate-600 mb-1">Bank Tx ID / Remarks</label>
-        <input type="text" id="vNotes" placeholder="Optional remarks..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
+        <input type="text" id="vNotes" placeholder="Bank slip no. or visit notes..."
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none" />
       </div>
+
       <button onclick="saveVisitEntry()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg">
         ✓ Save Visit & Mark Retailer ACTIVE
       </button>
     </div>
   </div>
 
+  <!-- MODAL 2: ADD / EDIT RETAILER & TAGGED SIM SOLD -->
   <div id="retailerModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b pb-2.5">
@@ -384,6 +402,7 @@
         <button onclick="closeModal('retailerModal')" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
       </div>
       <input type="hidden" id="rEditId" />
+
       <div class="grid grid-cols-2 gap-2.5">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Tagged RSO Team</label>
@@ -391,56 +410,76 @@
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Retailer Number *</label>
-          <input type="text" id="rNumber" placeholder="923312345678" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
+          <input type="text" id="rNumber" placeholder="923312345678"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
         </div>
       </div>
+
       <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">BVS User ID</label>
-          <input type="text" id="rBvsId" placeholder="UMFDHK0034" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">BVS User ID (Retailer ID)</label>
+          <input type="text" id="rBvsId" placeholder="UMFDHK0034"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Shop Name</label>
-          <input type="text" id="rShopName" placeholder="Optional" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Shop / Dukandar Name</label>
+          <input type="text" id="rShopName" placeholder="Optional shop name"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
         </div>
       </div>
+
       <div class="grid grid-cols-2 gap-2.5">
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">SIM Stock QTY</label>
-          <input type="number" id="rSimQty" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">SIM Stock QTY (Available)</label>
+          <input type="number" id="rSimQty" value="0"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">HLR Stock QTY</label>
-          <input type="number" id="rHlrQty" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
+          <input type="number" id="rHlrQty" value="0"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold outline-none" />
         </div>
       </div>
+
       <div>
-        <label class="block text-[11px] font-bold text-slate-600 mb-1">Available Tagged SIM Numbers</label>
-        <textarea id="rSimNumbers" rows="3" placeholder="03311234567, 03329876543" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono outline-none"></textarea>
+        <label class="block text-[11px] font-bold text-slate-600 mb-1">Available Tagged SIM Numbers (Comma or Line separated)</label>
+        <textarea id="rSimNumbers" rows="3" placeholder="03311234567, 03329876543..."
+          class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono outline-none"></textarea>
       </div>
+
       <div class="bg-amber-50 p-3 rounded-2xl border border-amber-200 space-y-2">
-        <label class="block text-[11px] font-extrabold text-amber-900">Mark Tagged SIM as SOLD</label>
+        <label class="block text-[11px] font-extrabold text-amber-900">Mark Tagged SIM as SOLD (Retailer Sale)</label>
         <div class="flex gap-2">
-          <input type="text" id="rDirectSoldSim" placeholder="Sold SIM number" class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-mono outline-none" />
-          <button type="button" onclick="markRetailerSimSoldDirect()" class="px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">Mark Sold</button>
+          <input type="text" id="rDirectSoldSim" placeholder="Enter sold SIM number (e.g. 03311234567)"
+            class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-mono outline-none" />
+          <button type="button" onclick="markRetailerSimSoldDirect()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+            Mark Sold
+          </button>
         </div>
+        <p class="text-[10px] text-amber-800">When marked Sold, it removes from available SIMs, reduces SIM stock by 1, and appears under <b>SIM Sold</b> with this Retailer ID.</p>
       </div>
-      <button onclick="saveRetailer()" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm">Save Retailer & Stock</button>
+
+      <button onclick="saveRetailer()" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm">
+        Save Retailer & Stock
+      </button>
     </div>
   </div>
 
+  <!-- MODAL 3: BULK PASTE RETAILERS -->
   <div id="bulkModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-3">
       <div class="flex items-center justify-between border-b pb-2">
         <h3 class="text-base font-extrabold text-slate-900">Bulk Import Retailers</h3>
         <button onclick="closeModal('bulkModal')" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
       </div>
-      <p class="text-[11px] text-slate-500">Format: <b>RSO_TEAM, RETAILER_NUMBER, BVS_ID</b></p>
-      <textarea id="bulkText" rows="6" class="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono outline-none"></textarea>
+      <p class="text-[11px] text-slate-500">Format per line: <b>RSO_TEAM, RETAILER_NUMBER, BVS_ID</b> (e.g. <code>RAZA, 923312532633, UMFDHK0034</code>)</p>
+      <textarea id="bulkText" rows="6" placeholder="RAZA, 923312532633, UMFDHK0034&#10;MANSOOR, 923323936827, UMFDHK0169"
+        class="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono outline-none"></textarea>
       <button onclick="processBulkImport()" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-xs">Import List</button>
     </div>
   </div>
 
+  <!-- MODAL 4: ADD / EDIT RSO ACCOUNT -->
   <div id="accountModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-3">
       <div class="flex items-center justify-between border-b pb-2">
@@ -450,37 +489,48 @@
       <input type="hidden" id="accEditId" />
       <div>
         <label class="block text-[11px] font-bold text-slate-600 mb-1">Login Username</label>
-        <input type="text" id="accUsername" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
+        <input type="text" id="accUsername" placeholder="e.g. raza"
+          class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
       </div>
       <div>
         <label class="block text-[11px] font-bold text-slate-600 mb-1">Password</label>
-        <input type="text" id="accPassword" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
+        <input type="text" id="accPassword" placeholder="Enter password"
+          class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">RSO Team Name</label>
-          <input type="text" id="accTeamName" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
+          <input type="text" id="accTeamName" placeholder="e.g. RAZA"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Official Number</label>
-          <input type="text" id="accOfficialNum" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">RSO Official Number</label>
+          <input type="text" id="accOfficialNum" placeholder="9233..."
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
         </div>
       </div>
       <button onclick="saveAccount()" class="w-full py-3 rounded-xl bg-orange-600 text-white font-bold text-xs">Save Account</button>
     </div>
   </div>
 
+  <!-- MODAL 5: SUPABASE SQL SETUP -->
   <div id="sqlModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-lg rounded-3xl p-5 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b pb-2">
-        <h3 class="text-base font-extrabold text-slate-900">Supabase Database Table Setup</h3>
+        <h3 class="text-base font-extrabold text-slate-900">Supabase Database Table Setup (v3.1)</h3>
         <button onclick="closeModal('sqlModal')" class="w-8 h-8 rounded-full bg-slate-100 font-bold">✕</button>
       </div>
-      <pre id="sqlCodeBlock" class="bg-slate-900 text-emerald-300 p-3 rounded-xl text-[10px] overflow-x-auto select-all">create table if not exists public.ufone_users (
+      <p class="text-xs text-slate-600">Copy this SQL and run it once in your <b>Supabase → SQL Editor</b> so all records (including SIM Sold logs) sync live across mobile & PC:</p>
+      <pre id="sqlCodeBlock" class="bg-slate-900 text-emerald-300 p-3 rounded-xl text-[10px] overflow-x-auto select-all">-- ============================================================================
+-- UFONE FRANCHISE DAHARKI (DHK0004) - SUPABASE SQL SCHEMA v3
+-- Run this entire script in Supabase -> SQL Editor -> Run
+-- ============================================================================
+
+create table if not exists public.ufone_users (
   id text primary key,
   username text unique not null,
   password text not null,
-  role text not null,
+  role text not null check (role in ('admin', 'rso')),
   rso_team text not null,
   official_number text,
   updated_at timestamptz default now()
@@ -540,11 +590,36 @@ create table if not exists public.ufone_sim_sales_log (
   created_at timestamptz default now()
 );
 
+-- Ensure columns exist if upgrading from earlier table versions
+alter table public.ufone_daily_visits add column if not exists sold_sim_numbers text default '';
+alter table public.ufone_retailers add column if not exists sim_numbers text default '';
+
+-- Indexes for fast daily, monthly & SIM sold filtering
+create index if not exists idx_visits_date on public.ufone_daily_visits (visit_date);
+create index if not exists idx_visits_rso on public.ufone_daily_visits (rso_team);
+create index if not exists idx_visits_retailer on public.ufone_daily_visits (retailer_id);
+create index if not exists idx_ledger_date on public.ufone_daily_ledger (ledger_date);
+create index if not exists idx_retailers_rso on public.ufone_retailers (rso_team);
+create index if not exists idx_sim_sales_date on public.ufone_sim_sales_log (sale_date);
+create index if not exists idx_sim_sales_retailer on public.ufone_sim_sales_log (retailer_id);
+
+-- Disable RLS for direct anon/service key access from portal
 alter table public.ufone_users disable row level security;
 alter table public.ufone_retailers disable row level security;
 alter table public.ufone_daily_visits disable row level security;
 alter table public.ufone_daily_ledger disable row level security;
-alter table public.ufone_sim_sales_log disable row level security;</pre>
+alter table public.ufone_sim_sales_log disable row level security;
+
+-- Seed default Admin & 5 RSO accounts
+insert into public.ufone_users (id, username, password, role, rso_team, official_number)
+values
+  ('u_admin', 'Admin', 'Admin123', 'admin', 'ALL', '923337233868'),
+  ('u_raza', 'raza', '1234', 'rso', 'RAZA', '923313122833'),
+  ('u_faizan1', 'faizan1', '1234', 'rso', 'FAIZAN1', '923337232282'),
+  ('u_imambux', 'imambux', '1234', 'rso', 'IMAM BUX', '923318016726'),
+  ('u_mansoor', 'mansoor', '1234', 'rso', 'MANSOOR', '923332541145'),
+  ('u_office', 'office', '1234', 'rso', 'OFFICE', '923337233868')
+on conflict (id) do nothing;</pre>
       <div class="flex gap-2">
         <button onclick="copySql()" class="flex-1 py-2.5 rounded-xl bg-orange-600 text-white text-xs font-bold">Copy SQL Script</button>
         <button onclick="syncAllFromSupabase(true)" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Test Connection</button>
@@ -561,9 +636,29 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     if (window.supabase && typeof window.supabase.createClient === "function") {
       sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     }
-  } catch (_) {
+  } catch (err) {
     sb = null;
   }
+
+  const RSO_META = {
+    1: { team: "RAZA", num: "923313122833" },
+    2: { team: "FAIZAN1", num: "923337232282" },
+    3: { team: "IMAM BUX", num: "923318016726" },
+    4: { team: "MANSOOR", num: "923332541145" },
+    5: { team: "OFFICE", num: "923337233868" }
+  };
+
+  const SEED_COMPACT = [[1,"923312532633",""],[1,"923362374832","UMFDHK0034"],[1,"923318017926",""],[2,"923353265745","UMFDHK0201"],[1,"923362115514","UMFDHK0271"],[3,"923327846357","UMFDHK0116"],[1,"923327846506","UMFDHK0172"],[1,"923327846348","UMFDHK0164"],[3,"923300245703","testte"],[1,"923343742773","UMFDHK0323"],[2,"923337106675","UMFDHK0032"],[3,"923327844962","UMFSUK0853"],[1,"923341338980","UMFDHK0127"],[1,"923302747099","UMFDHK0235"],[1,"923313425183","UDODHK0105"],[4,"923323936827","UMFDHK0169"],[1,"923327845820",""],[1,"923341338045","UMFDHK0174"],[4,"923363624603","UMFDHK0176"],[4,"923312515292",""],[3,"923322589372",""],[2,"923362043112","UMFDHK0276"],[2,"923311206133","UMFDHK0210"],[1,"923313235138","UMFDHK0302"],[1,"923362431131","UMFDHK0059"],[2,"923316244117",""],[1,"923362797261",""],[1,"923341339851","UMFDHK0128"],[3,"923341338871",""],[5,"923350000515","UMFDHK0358"],[1,"923323485101","UMFDHK0339"],[3,"923310337288",""],[3,"923323783457","UMFDHK0106"],[2,"923312563073","UMFDHK0275"],[4,"923313209147","UMFMPM0067"],[1,"923312696875","UMFDHK0246"],[1,"923313303704","UMFDHK0223"],[4,"923327845030","UMFDHK0171"],[2,"923318249255",""],[1,"923311310189",""],[1,"923327844980","UMFDHK0071"],[2,"923341338274","UMFDHK0119"],[2,"923342569045","UMFDHK0320"],[2,"923363958267",""],[4,"923368923804","UMFDHK0220"],[1,"923328283906",""],[3,"923312532918",""],[1,"923362435287","UMFDHK0175"],[2,"923323783557",""],[2,"923362780408",""],[3,"923341338969","UMFDHK0122"],[4,"923362780693","UMFDHK0250"],[3,"923368988440",""],[2,"923311372376",""],[4,"923322664257","UMFDHK0137"],[1,"923312712316","UMFDHK0198"],[1,"923327846092","UMFSUK0647"],[1,"923352744295","No"],[4,"923362370482","UMFMPM0043"],[3,"923358156920","UMFDHK0240"],[5,"923343297928",""],[4,"923316063353","UMFDHK0207"],[3,"923367241254",""],[4,"923363841429",""],[3,"923341338248",""],[3,"923328394754","UMFDHK0344"],[2,"923324220054","UR00004145"],[4,"923304391970","UMFDHK0359"],[1,"923342438000","UMFDHK0336"],[3,"923341338966","UMFDHK0097"],[1,"923347956662","UMFDHK0328"],[4,"923302427887","UMFDHK0199"],[3,"923354551962",""],[3,"923322590248",""],[4,"923322591556","UMFDHK0206"],[4,"923342569693",""],[4,"923323936650","UMFDHK0190"],[3,"923322589771","UMFDHK0270"],[1,"923362374845","UMFDHK0039"],[3,"923362629484","UMFDHK0247"],[2,"923365333542",""],[1,"923322589836","UMFDHK0105"],[3,"923318249059",""],[1,"923318016078","UMFDHK0254"],[3,"923327846525","UMFDHK0294"],[1,"923342827442",""],[5,"923352235752","UMFDHK0338"],[4,"923353849277",""],[1,"923313303697","UR00000790"],[2,"923379595401",""],[1,"923342157828",""],[1,"923322883154",""],[3,"923304208470",""],[4,"923312073279","UMFDHK0286"],[3,"923303811650","UMFDHK0297"],[3,"923313638728",""],[3,"923312625138","UMFDHK0249"],[4,"923343340746",""],[2,"923379595351",""],[3,"923312514672",""],[3,"923312532204","UMFDHK0293"],[2,"923357276472",""],[4,"923362370468","UMFMPM0025"],[3,"923311340120",""],[3,"923342499234",""],[3,"923357567913",""],[3,"923342156919","UMFDHK0200"],[3,"923313138265","UMFDHK0010"],[1,"923312562073","No"],[4,"923379595394",""],[3,"923313201420",""],[1,"923314839663",""],[3,"923351339024","UMFDHK0123"],[2,"923353204527",""],[4,"923313085869","UMFGHT0111"],[3,"923363764480",""],[4,"923312697542",""],[3,"923337258963",""],[2,"923312532263","UDODHK0140"],[1,"923378675537","UMFDHK0373"],[1,"923313303184","UMFDHK0231"],[3,"923303810735",""],[2,"923312872546",""],[4,"923362771597",""],[3,"923328283924","UMFDHK0229"],[4,"923362240774",""],[3,"923313080318","UMFDHK0117"],[2,"923317543398",""],[4,"923313708838",""],[1,"923328252960",""],[4,"923317873409","Nill"],[3,"923337264117",""],[3,"923363845733",""],[1,"923362374595","UMFSUK0234"],[1,"923362069638",""],[1,"923358167465",""],[1,"923367552245",""],[5,"923358003368",""],[3,"923322949503","UMFDHK0225"],[4,"923361845582","UMFDHK0197"],[4,"923322949266",""],[3,"923302938513",""],[4,"923313085941","Nil"],[4,"923340362539",""],[3,"923318248536",""],[1,"923313305360","UMFDHK0227"],[1,"923353151740",""],[2,"923313091511",""],[1,"923308362453",""],[1,"923311340069",""],[3,"923312532282","UDODHK0138"],[5,"923350000514","UMFDHK0282"],[1,"923302427470",""],[1,"923327846082","No"],[3,"923363955126",""],[4,"923312616935","UMFDHK0371"],[4,"923304622947",""],[4,"923313318829","UMFDHK0216"],[1,"923316244406",""],[3,"923358758061",""],[5,"923313130373",""],[3,"923322949335","UMFDHK0182"],[1,"923313230859","UMFDHK0243"],[4,"923312994879",""],[4,"923316299941",""],[4,"923345228723",""],[1,"923310325226",""],[3,"923331626145",""],[1,"923312744128","UMFDHK0232"],[4,"923322766936","UMFDHK0194"],[3,"923313209154",""],[1,"923341338259",""],[1,"923362077405",""],[3,"923302489067",""],[4,"923323936796",""],[3,"923362374914","UMFDHK0041"],[4,"923367079483",""],[1,"923327846358",""],[3,"923312532960",""],[3,"923310308560","UMFDHK0202"],[3,"923322589852",""],[1,"923342744124",""],[1,"923319600441","UMFDHK0321"],[4,"923342499213","UMFDHK0195"],[1,"923308589365","UMFDHK0355"],[5,"923305055230",""],[1,"923302398824",""],[1,"923301822356",""],[4,"923304533053",""],[3,"923322591737",""],[1,"923347667908",""],[3,"923337213656",""],[3,"923361391689",""],[3,"923363958921",""],[3,"923361133801",""],[1,"923322868157","UMFDHK0242"],[1,"923337246686","UMFDHK0316"],[1,"923337106397","UMFSUK0033"],[3,"923362431242","UMFDHK0062"],[3,"923313728262",""],[3,"923331626027",""],[1,"923323088843","UMFDHK0115"],[4,"923379595390",""],[4,"923353022016","Nill"],[4,"923353595531",""],[4,"923366889850",""],[3,"923302747102",""],[4,"923316063391","UMFDHK0253"],[1,"923362374578","UMFDHK0026"],[4,"923353595580",""],[4,"923342525201","UMFDHK0301"],[3,"923313110336","UMFDHK0087"],[3,"923313110328",""],[1,"923327846365","UMFSUK0611"],[1,"923357276560",""],[3,"923327844961",""],[1,"923337241851",""],[3,"923312548640",""],[3,"923337106681","UMFDHK0038"],[3,"923353176548",""],[4,"923316063487",""],[3,"923362780574","UMFDHK0230"],[3,"923350299103",""],[1,"923328252602",""],[4,"923316299943",""],[1,"923308073997",""],[2,"923351331310","UMFDHK0155"],[2,"923335958859","UMFDHK0314"],[1,"923313639522",""],[4,"923313130192","UMFDHK0006"],[1,"923337106623","UMFDHK0023"],[3,"923337106102","UMFDHK0001"],[1,"923303458627",""],[3,"923323936733","UMFDHK0183"],[1,"923308568225",""],[1,"923313638921",""],[1,"923323710530",""],[3,"923363995369","UMFDHK0326"],[1,"923312564828",""],[3,"923311208508",""],[4,"923322454291",""],[3,"923336398784",""],[4,"923308724324",""],[1,"923353866996",""],[1,"923379595391",""],[4,"923342439412",""],[3,"923323581293",""],[3,"923313209105","UMFDHK0272"],[3,"923337106514","UMFDHK0020"],[5,"923361392048","UMFDHK0369"],[3,"923362435138",""],[3,"923323936641","UMFDHK0132"],[5,"923367666468","UMFDHK0352"],[5,"923337218125",""],[1,"923362431148","UMFDHK0060"],[3,"923337227832",""],[5,"923313209265","UMFDEH0001"],[1,"923322949227","UMFDHK0130"],[5,"923312065979","UMFDHK0345"],[2,"923357783937","UMFDHK0353"],[3,"923302643437",""],[3,"923303919396","UMFDHK0370"],[4,"923365333468","UMFDHK0325"],[1,"923357486933",""],[5,"923378566668","UMFDHK0360"],[1,"923323461571",""],[3,"923327245938",""],[1,"923317276484",""],[3,"923366089264",""],[3,"923313209103",""],[5,"923362374591","UMFSUK0230"],[5,"923337249214","UMFDHK0222"],[3,"923318017335","UMFDHK0261"],[3,"923323115991",""],[3,"923313209151","UMFDHK0120"],[5,"923337242776","UMFDHK0361"],[3,"923361392353",""],[4,"923313209140","UMFDHK0269"],[1,"923302641691",""],[3,"923304852362","UMFDHK0356"],[2,"923337246846","UMFDHK0374"],[5,"923337190487","UMFDHK0357"],[5,"923337243049","UMFDHK0354"],[5,"923361118718","UR00000626"],[5,"923337238321","UMFDHK0368"],[4,"923342987620",""],[4,"923345227954",""],[1,"923302427626",""],[2,"923305920714",""],[1,"923310337285","UMFDHK0205"],[1,"923313209241",""],[1,"923313825368",""],[1,"923320406622",""],[1,"923322589945","UMFDHK0069"],[2,"923337231864","UMFDHK0341"],[1,"923347992916","UMFDHK0362"],[1,"923354709971",""],[1,"923379397586",""],[1,"923341337210",""],[3,"923363713677",""],[5,"923304209487",""],[5,"923307672379",""],[2,"923312951362","UMFDHK0312"],[2,"923323925811",""],[5,"923327444439","UMFDHK0364"],[5,"923337216405",""],[5,"923337219628",""],[2,"923337273944",""],[5,"923372594632",""],[5,"923372594636",""],[5,"923377672208","UMFDHK0365"],[4,"923308889955","UMFDHK0327"],[4,"923309715539",""],[4,"923313085929","UMFGHT0125"],[4,"923314839987",""],[4,"923361393961",""],[1,"923337106057","UMFDHK0012"],[1,"923341385984",""],[3,"923302427494",""],[3,"923333636436",""],[2,"923307644440",""],[5,"923320303189",""],[5,"923337246997",""],[5,"923342987003","UMFDHK0350"],[2,"923359555514",""],[5,"923363191610","UMFDHK0375"],[5,"923304301973",""],[5,"923337215341",""],[5,"923337218021",""],[4,"923362370476","UMFMPM0033"],[5,"923317276123",""],[5,"923337179123","UMFDHK0367"],[5,"923337215142",""],[5,"923361394153","UMFDHK0366"],[1,"923323169629",""],[1,"923303838151","UMFDHK0284"],[5,"923337241860",""],[3,"923318016134",""],[4,"923302337136",""],[4,"923302502536",""],[4,"923309715532",""],[4,"923311381561","UMFDHK0337"],[4,"923312073693","UMFDHK0285"],[4,"923312532813",""],[4,"923312744342",""],[4,"923313138177","UMFMPM0011"],[4,"923313838151","UMFDHK0281"],[4,"923317899368","UDODHK0122"],[4,"923323936578","UMFDHK0168"],[4,"923334748893",""],[4,"923337106132","UMFMPM0017"],[4,"923337106406","UMFMPM0004"],[4,"923337274498",""],[4,"923342499230",""],[4,"923342569675","UMFDHK0332"],[4,"923344211531",""],[4,"923350304685",""],[4,"923353794324",""],[4,"923360313195",""],[4,"923362370481","UMFMPM0038"],[4,"923362780409",""],[4,"923379595389",""],[1,"923302336453",""],[1,"923302427507",""],[3,"923304932572",""],[1,"923308246712",""],[1,"923308566745","UMFDHK0299"],[1,"923312532768","UDODHK0134"],[5,"923312632861",""],[1,"923312565480","UDODHK0133"],[1,"923313130387","UMFDHK0102"],[1,"923313302532","UMFDHK0255"],[1,"923317672000","UDODHK0142"],[1,"923322467336","UMFDHK0310"],[1,"923322949722",""],[1,"923323042950",""],[1,"923323947634","UMFDHK0342"],[1,"923327846261",""],[1,"923332049868",""],[1,"923333820620","UMFDHK0329"],[1,"923341023243","UMFDHK0300"],[1,"923341333853","UMFDHK0305"],[1,"923342986865","UMFDHK0318"],[1,"923344671775","UMFDHK0340"],[1,"923346370856",""],[1,"923346371658",""],[1,"923354709943",""],[1,"923361292922",""],[1,"923361393960",""],[1,"923362444908","UMFDHK0311"],[1,"923363253199","UMFDHK0245"],[1,"923362780402",""],[1,"923363840925",""],[1,"923363844854",""],[1,"923363958289",""],[1,"923366965184",""],[1,"923363846051",""],[1,"923379595359",""],[3,"923309715536",""],[3,"923311340125",""],[1,"923312564563",""],[3,"923312548152",""],[3,"923313209104",""],[3,"923314839714",""],[3,"923317899355","UDODHK0119"],[3,"923318018482","UMFDHK0268"],[3,"923323348386",""],[3,"923323485865",""],[3,"923332850362","UDODHK0102"],[3,"923339832500","UMFDHK0333"],[3,"923344807716","UMFDHK0348"],[3,"923347993531",""],[3,"923353730459",""],[3,"923358156509",""],[3,"923361133107",""],[5,"923361395058","UMFDHK0372"],[3,"923362042756","UMFDHK0287"],[3,"923363257660",""],[5,"923312646672",""],[3,"923363629930","UMFDHK0267"],[5,"923313195627","UMFDHK0322"],[2,"923339601279",""],[5,"923343298065","UMFDHK0298"],[5,"923337619693",""],[5,"923368988500","UMFDHK0306"],[5,"923343701455","UMFDHK0334"],[5,"923369242686","UMFDHK0324"],[5,"923341338285",""],[4,"923353595604",""],[5,"923304204424","2LM"],[5,"923308692399","2LM"],[5,"923308695908","2LM"],[5,"923308696058","2LM"],[5,"923321849405","2LM"],[4,"923308766278","2LM"],[3,"923321840732","2LM"],[3,"923351689334","2LM"],[3,"923351689656","2LM"],[3,"923351689683","2LM"],[5,"923337239384","UR00000869"],[5,"923337216557","LM"],[5,"923347118760","LM"],[5,"923348769532","UR00000949"],[5,"923337219593","LM"],[4,"923318010680","LM"],[3,"923308591420","LM"],[4,"923378620593","LM"],[3,"923304852351","LM"],[2,"923346371674","LM"],[3,"923312521373","LM"],[3,"923366724038","LM"],[3,"923367724127","LM"],[3,"923363629921","LM"],[5,"923313893264","LM"],[5,"923378626742","LM"],[5,"923368432146","New"],[2,"923349362801","New"],[5,"923313210750","UR00002367"],[2,"923333699906","New"],[2,"923337231438","New"],[2,"923337254669","New"],[2,"923337187825","New"],[5,"923350000532","nill"],[2,"923350000818","New"],[5,"923353155255","UR00002597"],[4,"923323960522","Nill"],[4,"923323963282","New"],[3,"923337210837","New"],[2,"923327768099","New"],[5,"923333983154",""],[5,"923322349248",""],[5,"923335958159",""],[2,"923337240599",""],[4,"923320452623","UMDGHT0011"],[4,"923323720477",""],[3,"923337274427",""],[3,"923337943903",""],[3,"923337943971",""],[3,"923363603662",""],[5,"923345872453","UR00003530"],[5,"923337229479",""],[5,"923308659158",""],[5,"923308398704",""],[5,"923308398730",""],[5,"923308658951",""],[5,"923308658960",""],[5,"923308659038",""],[5,"923308659095",""],[5,"923308659128",""],[5,"923308659168",""],[5,"923308659169",""],[5,"923337253710",""],[4,"923337229102",""],[4,"923337235710",""],[5,"923308621370",""],[5,"923308623412",""],[5,"923308653571",""],[5,"923308653576",""],[5,"923337171170",""],[5,"923338621159",""],[5,"923312813189",""],[5,"923337210205",""],[5,"923354362318",""],[2,"923337238370",""],[4,"923322381550","UR00003854"],[5,"923313564893","UR00003964"],[2,"923367221629",""],[3,"923345331579",""],[5,"923308622759",""],[1,"923337250799",""],[1,"923304183799","UR00006361"],[4,"923352173575",""],[5,"923313877596","UR00004570"],[1,"923304247617",""],[2,"923304172619",""],[4,"923336991430",""],[5,"923323585059","UR00004859"],[4,"923332360897","UR00005001"],[4,"923333809552","UR00005000"],[5,"923333243706",""],[5,"923326173930",""],[4,"923312004855",""],[4,"923312012115",""],[3,"923337221024",""],[3,"923327467159",""],[3,"923370475321",""],[5,"923348689862",""],[3,"923332694229",""]];
+
+  const RSO_META = {
+    1: { team: "RAZA", num: "923313122833" },
+    2: { team: "FAIZAN1", num: "923337232282" },
+    3: { team: "IMAM BUX", num: "923318016726" },
+    4: { team: "MANSOOR", num: "923332541145" },
+    5: { team: "OFFICE", num: "923337233868" }
+  };
+
+  const SEED_COMPACT = [[1,"923312532633",""],[1,"923362374832","UMFDHK0034"],[1,"923318017926",""],[2,"923353265745","UMFDHK0201"],[1,"923362115514","UMFDHK0271"],[3,"923327846357","UMFDHK0116"],[1,"923327846506","UMFDHK0172"],[1,"923327846348","UMFDHK0164"],[3,"923300245703","testte"],[1,"923343742773","UMFDHK0323"],[2,"923337106675","UMFDHK0032"],[3,"923327844962","UMFSUK0853"],[1,"923341338980","UMFDHK0127"],[1,"923302747099","UMFDHK0235"],[1,"923313425183","UDODHK0105"],[4,"923323936827","UMFDHK0169"],[1,"923327845820",""],[1,"923341338045","UMFDHK0174"],[4,"923363624603","UMFDHK0176"],[4,"923312515292",""],[3,"923322589372",""],[2,"923362043112","UMFDHK0276"],[2,"923311206133","UMFDHK0210"],[1,"923313235138","UMFDHK0302"],[1,"923362431131","UMFDHK0059"],[2,"923316244117",""],[1,"923362797261",""],[1,"923341339851","UMFDHK0128"],[3,"923341338871",""],[5,"923350000515","UMFDHK0358"],[1,"923323485101","UMFDHK0339"],[3,"923310337288",""],[3,"923323783457","UMFDHK0106"],[2,"923312563073","UMFDHK0275"],[4,"923313209147","UMFMPM0067"],[1,"923312696875","UMFDHK0246"],[1,"923313303704","UMFDHK0223"],[4,"923327845030","UMFDHK0171"],[2,"923318249255",""],[1,"923311310189",""],[1,"923327844980","UMFDHK0071"],[2,"923341338274","UMFDHK0119"],[2,"923342569045","UMFDHK0320"],[2,"923363958267",""],[4,"923368923804","UMFDHK0220"],[1,"923328283906",""],[3,"923312532918",""],[1,"923362435287","UMFDHK0175"],[2,"923323783557",""],[2,"923362780408",""],[3,"923341338969","UMFDHK0122"],[4,"923362780693","UMFDHK0250"],[3,"923368988440",""],[2,"923311372376",""],[4,"923322664257","UMFDHK0137"],[1,"923312712316","UMFDHK0198"],[1,"923327846092","UMFSUK0647"],[1,"923352744295","No"],[4,"923362370482","UMFMPM0043"],[3,"923358156920","UMFDHK0240"],[5,"923343297928",""],[4,"923316063353","UMFDHK0207"],[3,"923367241254",""],[4,"923363841429",""],[3,"923341338248",""],[3,"923328394754","UMFDHK0344"],[2,"923324220054","UR00004145"],[4,"923304391970","UMFDHK0359"],[1,"923342438000","UMFDHK0336"],[3,"923341338966","UMFDHK0097"],[1,"923347956662","UMFDHK0328"],[4,"923302427887","UMFDHK0199"],[3,"923354551962",""],[3,"923322590248",""],[4,"923322591556","UMFDHK0206"],[4,"923342569693",""],[4,"923323936650","UMFDHK0190"],[3,"923322589771","UMFDHK0270"],[1,"923362374845","UMFDHK0039"],[3,"923362629484","UMFDHK0247"],[2,"923365333542",""],[1,"923322589836","UMFDHK0105"],[3,"923318249059",""],[1,"923318016078","UMFDHK0254"],[3,"923327846525","UMFDHK0294"],[1,"923342827442",""],[5,"923352235752","UMFDHK0338"],[4,"923353849277",""],[1,"923313303697","UR00000790"],[2,"923379595401",""],[1,"923342157828",""],[1,"923322883154",""],[3,"923304208470",""],[4,"923312073279","UMFDHK0286"],[3,"923303811650","UMFDHK0297"],[3,"923313638728",""],[3,"923312625138","UMFDHK0249"],[4,"923343340746",""],[2,"923379595351",""],[3,"923312514672",""],[3,"923312532204","UMFDHK0293"],[2,"923357276472",""],[4,"923362370468","UMFMPM0025"],[3,"923311340120",""],[3,"923342499234",""],[3,"923357567913",""],[3,"923342156919","UMFDHK0200"],[3,"923313138265","UMFDHK0010"],[1,"923312562073","No"],[4,"923379595394",""],[3,"923313201420",""],[1,"923314839663",""],[3,"923351339024","UMFDHK0123"],[2,"923353204527",""],[4,"923313085869","UMFGHT0111"],[3,"923363764480",""],[4,"923312697542",""],[3,"923337258963",""],[2,"923312532263","UDODHK0140"],[1,"923378675537","UMFDHK0373"],[1,"923313303184","UMFDHK0231"],[3,"923303810735",""],[2,"923312872546",""],[4,"923362771597",""],[3,"923328283924","UMFDHK0229"],[4,"923362240774",""],[3,"923313080318","UMFDHK0117"],[2,"923317543398",""],[4,"923313708838",""],[1,"923328252960",""],[4,"923317873409","Nill"],[3,"923337264117",""],[3,"923363845733",""],[1,"923362374595","UMFSUK0234"],[1,"923362069638",""],[1,"923358167465",""],[1,"923367552245",""],[5,"923358003368",""],[3,"923322949503","UMFDHK0225"],[4,"923361845582","UMFDHK0197"],[4,"923322949266",""],[3,"923302938513",""],[4,"923313085941","Nil"],[4,"923340362539",""],[3,"923318248536",""],[1,"923313305360","UMFDHK0227"],[1,"923353151740",""],[2,"923313091511",""],[1,"923308362453",""],[1,"923311340069",""],[3,"923312532282","UDODHK0138"],[5,"923350000514","UMFDHK0282"],[1,"923302427470",""],[1,"923327846082","No"],[3,"923363955126",""],[4,"923312616935","UMFDHK0371"],[4,"923304622947",""],[4,"923313318829","UMFDHK0216"],[1,"923316244406",""],[3,"923358758061",""],[5,"923313130373",""],[3,"923322949335","UMFDHK0182"],[1,"923313230859","UMFDHK0243"],[4,"923312994879",""],[4,"923316299941",""],[4,"923345228723",""],[1,"923310325226",""],[3,"923331626145",""],[1,"923312744128","UMFDHK0232"],[4,"923322766936","UMFDHK0194"],[3,"923313209154",""],[1,"923341338259",""],[1,"923362077405",""],[3,"923302489067",""],[4,"923323936796",""],[3,"923362374914","UMFDHK0041"],[4,"923367079483",""],[1,"923327846358",""],[3,"923312532960",""],[3,"923310308560","UMFDHK0202"],[3,"923322589852",""],[1,"923342744124",""],[1,"923319600441","UMFDHK0321"],[4,"923342499213","UMFDHK0195"],[1,"923308589365","UMFDHK0355"],[5,"923305055230",""],[1,"923302398824",""],[1,"923301822356",""],[4,"923304533053",""],[3,"923322591737",""],[1,"923347667908",""],[3,"923337213656",""],[3,"923361391689",""],[3,"923363958921",""],[3,"923361133801",""],[1,"923322868157","UMFDHK0242"],[1,"923337246686","UMFDHK0316"],[1,"923337106397","UMFSUK0033"],[3,"923362431242","UMFDHK0062"],[3,"923313728262",""],[3,"923331626027",""],[1,"923323088843","UMFDHK0115"],[4,"923379595390",""],[4,"923353022016","Nill"],[4,"923353595531",""],[4,"923366889850",""],[3,"923302747102",""],[4,"923316063391","UMFDHK0253"],[1,"923362374578","UMFDHK0026"],[4,"923353595580",""],[4,"923342525201","UMFDHK0301"],[3,"923313110336","UMFDHK0087"],[3,"923313110328",""],[1,"923327846365","UMFSUK0611"],[1,"923357276560",""],[3,"923327844961",""],[1,"923337241851",""],[3,"923312548640",""],[3,"923337106681","UMFDHK0038"],[3,"923353176548",""],[4,"923316063487",""],[3,"923362780574","UMFDHK0230"],[3,"923350299103",""],[1,"923328252602",""],[4,"923316299943",""],[1,"923308073997",""],[2,"923351331310","UMFDHK0155"],[2,"923335958859","UMFDHK0314"],[1,"923313639522",""],[4,"923313130192","UMFDHK0006"],[1,"923337106623","UMFDHK0023"],[3,"923337106102","UMFDHK0001"],[1,"923303458627",""],[3,"923323936733","UMFDHK0183"],[1,"923308568225",""],[1,"923313638921",""],[1,"923323710530",""],[3,"923363995369","UMFDHK0326"],[1,"923312564828",""],[3,"923311208508",""],[4,"923322454291",""],[3,"923336398784",""],[4,"923308724324",""],[1,"923353866996",""],[1,"923379595391",""],[4,"923342439412",""],[3,"923323581293",""],[3,"923313209105","UMFDHK0272"],[3,"923337106514","UMFDHK0020"],[5,"923361392048","UMFDHK0369"],[3,"923362435138",""],[3,"923323936641","UMFDHK0132"],[5,"923367666468","UMFDHK0352"],[5,"923337218125",""],[1,"923362431148","UMFDHK0060"],[3,"923337227832",""],[5,"923313209265","UMFDEH0001"],[1,"923322949227","UMFDHK0130"],[5,"923312065979","UMFDHK0345"],[2,"923357783937","UMFDHK0353"],[3,"923302643437",""],[3,"923303919396","UMFDHK0370"],[4,"923365333468","UMFDHK0325"],[1,"923357486933",""],[5,"923378566668","UMFDHK0360"],[1,"923323461571",""],[3,"923327245938",""],[1,"923317276484",""],[3,"923366089264",""],[3,"923313209103",""],[5,"923362374591","UMFSUK0230"],[5,"923337249214","UMFDHK0222"],[3,"923318017335","UMFDHK0261"],[3,"923323115991",""],[3,"923313209151","UMFDHK0120"],[5,"923337242776","UMFDHK0361"],[3,"923361392353",""],[4,"923313209140","UMFDHK0269"],[1,"923302641691",""],[3,"923304852362","UMFDHK0356"],[2,"923337246846","UMFDHK0374"],[5,"923337190487","UMFDHK0357"],[5,"923337243049","UMFDHK0354"],[5,"923361118718","UR00000626"],[5,"923337238321","UMFDHK0368"],[4,"923342987620",""],[4,"923345227954",""],[1,"923302427626",""],[2,"923305920714",""],[1,"923310337285","UMFDHK0205"],[1,"923313209241",""],[1,"923313825368",""],[1,"923320406622",""],[1,"923322589945","UMFDHK0069"],[2,"923337231864","UMFDHK0341"],[1,"923347992916","UMFDHK0362"],[1,"923354709971",""],[1,"923379397586",""],[1,"923341337210",""],[3,"923363713677",""],[5,"923304209487",""],[5,"923307672379",""],[2,"923312951362","UMFDHK0312"],[2,"923323925811",""],[5,"923327444439","UMFDHK0364"],[5,"923337216405",""],[5,"923337219628",""],[2,"923337273944",""],[5,"923372594632",""],[5,"923372594636",""],[5,"923377672208","UMFDHK0365"],[4,"923308889955","UMFDHK0327"],[4,"923309715539",""],[4,"923313085929","UMFGHT0125"],[4,"923314839987",""],[4,"923361393961",""],[1,"923337106057","UMFDHK0012"],[1,"923341385984",""],[3,"923302427494",""],[3,"923333636436",""],[2,"923307644440",""],[5,"923320303189",""],[5,"923337246997",""],[5,"923342987003","UMFDHK0350"],[2,"923359555514",""],[5,"923363191610","UMFDHK0375"],[5,"923304301973",""],[5,"923337215341",""],[5,"923337218021",""],[4,"923362370476","UMFMPM0033"],[5,"923317276123",""],[5,"923337179123","UMFDHK0367"],[5,"923337215142",""],[5,"923361394153","UMFDHK0366"],[1,"923323169629",""],[1,"923303838151","UMFDHK0284"],[5,"923337241860",""],[3,"923318016134",""],[4,"923302337136",""],[4,"923302502536",""],[4,"923309715532",""],[4,"923311381561","UMFDHK0337"],[4,"923312073693","UMFDHK0285"],[4,"923312532813",""],[4,"923312744342",""],[4,"923313138177","UMFMPM0011"],[4,"923313838151","UMFDHK0281"],[4,"923317899368","UDODHK0122"],[4,"923323936578","UMFDHK0168"],[4,"923334748893",""],[4,"923337106132","UMFMPM0017"],[4,"923337106406","UMFMPM0004"],[4,"923337274498",""],[4,"923342499230",""],[4,"923342569675","UMFDHK0332"],[4,"923344211531",""],[4,"923350304685",""],[4,"923353794324",""],[4,"923360313195",""],[4,"923362370481","UMFMPM0038"],[4,"923362780409",""],[4,"923379595389",""],[1,"923302336453",""],[1,"923302427507",""],[3,"923304932572",""],[1,"923308246712",""],[1,"923308566745","UMFDHK0299"],[1,"923312532768","UDODHK0134"],[5,"923312632861",""],[1,"923312565480","UDODHK0133"],[1,"923313130387","UMFDHK0102"],[1,"923313302532","UMFDHK0255"],[1,"923317672000","UDODHK0142"],[1,"923322467336","UMFDHK0310"],[1,"923322949722",""],[1,"923323042950",""],[1,"923323947634","UMFDHK0342"],[1,"923327846261",""],[1,"923332049868",""],[1,"923333820620","UMFDHK0329"],[1,"923341023243","UMFDHK0300"],[1,"923341333853","UMFDHK0305"],[1,"923342986865","UMFDHK0318"],[1,"923344671775","UMFDHK0340"],[1,"923346370856",""],[1,"923346371658",""],[1,"923354709943",""],[1,"923361292922",""],[1,"923361393960",""],[1,"923362444908","UMFDHK0311"],[1,"923363253199","UMFDHK0245"],[1,"923362780402",""],[1,"923363840925",""],[1,"923363844854",""],[1,"923363958289",""],[1,"923366965184",""],[1,"923363846051",""],[1,"923379595359",""],[3,"923309715536",""],[3,"923311340125",""],[1,"923312564563",""],[3,"923312548152",""],[3,"923313209104",""],[3,"923314839714",""],[3,"923317899355","UDODHK0119"],[3,"923318018482","UMFDHK0268"],[3,"923323348386",""],[3,"923323485865",""],[3,"923332850362","UDODHK0102"],[3,"923339832500","UMFDHK0333"],[3,"923344807716","UMFDHK0348"],[3,"923347993531",""],[3,"923353730459",""],[3,"923358156509",""],[3,"923361133107",""],[5,"923361395058","UMFDHK0372"],[3,"923362042756","UMFDHK0287"],[3,"923363257660",""],[5,"923312646672",""],[3,"923363629930","UMFDHK0267"],[5,"923313195627","UMFDHK0322"],[2,"923339601279",""],[5,"923343298065","UMFDHK0298"],[5,"923337619693",""],[5,"923368988500","UMFDHK0306"],[5,"923343701455","UMFDHK0334"],[5,"923369242686","UMFDHK0324"],[5,"923341338285",""],[4,"923353595604",""],[5,"923304204424","2LM"],[5,"923308692399","2LM"],[5,"923308695908","2LM"],[5,"923308696058","2LM"],[5,"923321849405","2LM"],[4,"923308766278","2LM"],[3,"923321840732","2LM"],[3,"923351689334","2LM"],[3,"923351689656","2LM"],[3,"923351689683","2LM"],[5,"923337239384","UR00000869"],[5,"923337216557","LM"],[5,"923347118760","LM"],[5,"923348769532","UR00000949"],[5,"923337219593","LM"],[4,"923318010680","LM"],[3,"923308591420","LM"],[4,"923378620593","LM"],[3,"923304852351","LM"],[2,"923346371674","LM"],[3,"923312521373","LM"],[3,"923366724038","LM"],[3,"923367724127","LM"],[3,"923363629921","LM"],[5,"923313893264","LM"],[5,"923378626742","LM"],[5,"923368432146","New"],[2,"923349362801","New"],[5,"923313210750","UR00002367"],[2,"923333699906","New"],[2,"923337231438","New"],[2,"923337254669","New"],[2,"923337187825","New"],[5,"923350000532","nill"],[2,"923350000818","New"],[5,"923353155255","UR00002597"],[4,"923323960522","Nill"],[4,"923323963282","New"],[3,"923337210837","New"],[2,"923327768099","New"],[5,"923333983154",""],[5,"923322349248",""],[5,"923335958159",""],[2,"923337240599",""],[4,"923320452623","UMDGHT0011"],[4,"923323720477",""],[3,"923337274427",""],[3,"923337943903",""],[3,"923337943971",""],[3,"923363603662",""],[5,"923345872453","UR00003530"],[5,"923337229479",""],[5,"923308659158",""],[5,"923308398704",""],[5,"923308398730",""],[5,"923308658951",""],[5,"923308658960",""],[5,"923308659038",""],[5,"923308659095",""],[5,"923308659128",""],[5,"923308659168",""],[5,"923308659169",""],[5,"923337253710",""],[4,"923337229102",""],[4,"923337235710",""],[5,"923308621370",""],[5,"923308623412",""],[5,"923308653571",""],[5,"923308653576",""],[5,"923337171170",""],[5,"923338621159",""],[5,"923312813189",""],[5,"923337210205",""],[5,"923354362318",""],[2,"923337238370",""],[4,"923322381550","UR00003854"],[5,"923313564893","UR00003964"],[2,"923367221629",""],[3,"923345331579",""],[5,"923308622759",""],[1,"923337250799",""],[1,"923304183799","UR00006361"],[4,"923352173575",""],[5,"923313877596","UR00004570"],[1,"923304247617",""],[2,"923304172619",""],[4,"923336991430",""],[5,"923323585059","UR00004859"],[4,"923332360897","UR00005001"],[4,"923333809552","UR00005000"],[5,"923333243706",""],[5,"923326173930",""],[4,"923312004855",""],[4,"923312012115",""],[3,"923337221024",""],[3,"923327467159",""],[3,"923370475321",""],[5,"923348689862",""],[3,"923332694229",""]];
 
   const DEFAULT_USERS = [
     { id: "u_admin", username: "Admin", password: "Admin123", role: "admin", rso_team: "ALL", official_number: "923337233868" },
@@ -574,9 +669,26 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     { id: "u_office", username: "office", password: "1234", role: "rso", rso_team: "OFFICE", official_number: "923337233868" }
   ];
 
+  function buildSeedRetailers() {
+    return SEED_COMPACT.map((item, idx) => {
+      const meta = RSO_META[item[0]] || { team: "OFFICE", num: "" };
+      return {
+        id: "ret_" + (idx + 1),
+        rso_team: meta.team,
+        rso_official_number: meta.num,
+        retailer_number: item[1],
+        bvs_user_id: item[2] || "",
+        shop_name: "",
+        sim_qty: 0,
+        sim_numbers: "",
+        hlr_qty: 0
+      };
+    });
+  }
+
   let state = {
     users: DEFAULT_USERS.slice(),
-    retailers: [],
+    retailers: buildSeedRetailers(),
     visits: [],
     ledgers: [],
     simSales: [],
@@ -584,6 +696,23 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     statusFilter: "ALL",
     cloudConnected: false
   };
+
+  function buildSeedRetailers() {
+    return SEED_COMPACT.map((item, idx) => {
+      const meta = RSO_META[item[0]] || { team: "OFFICE", num: "" };
+      return {
+        id: "ret_" + (idx + 1),
+        rso_team: meta.team,
+        rso_official_number: meta.num,
+        retailer_number: item[1],
+        bvs_user_id: item[2] || "",
+        shop_name: "",
+        sim_qty: 0,
+        sim_numbers: "",
+        hlr_qty: 0
+      };
+    });
+  }
 
   function safeParse(raw, fallback) {
     if (!raw) return fallback;
@@ -597,10 +726,11 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
 
   function loadLocal() {
     state.users = safeParse(localStorage.getItem("ufone_users_v3"), DEFAULT_USERS.slice());
-    if (!state.users.some(x => (x.username || "").toLowerCase() === "admin")) {
+    const hasAdmin = state.users.some(x => (x.username || "").toLowerCase() === "admin");
+    if (!hasAdmin) {
       state.users = DEFAULT_USERS.slice().concat(state.users);
     }
-    state.retailers = safeParse(localStorage.getItem("ufone_retailers_v3"), []);
+    state.retailers = safeParse(localStorage.getItem("ufone_retailers_v3"), buildSeedRetailers());
     state.visits = safeParse(localStorage.getItem("ufone_visits_v3"), []);
     state.ledgers = safeParse(localStorage.getItem("ufone_ledgers_v3"), []);
     state.simSales = safeParse(localStorage.getItem("ufone_sim_sales_v3"), []);
@@ -612,7 +742,7 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     saveLocal();
     const err = document.getElementById("loginError");
     err.className = "text-xs text-emerald-700 font-semibold";
-    err.textContent = "Default login accounts restored (Admin / Admin123, raza / 1234, etc.).";
+    err.textContent = "Default login accounts restored.";
     err.classList.remove("hidden");
   }
 
@@ -630,7 +760,7 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     if (!sb) {
       state.cloudConnected = false;
       updateSyncUI(false);
-      if (showAlert) alert("Offline / Local mode active. Login works locally.");
+      if (showAlert) alert("Offline / Local mode active. Login works locally without internet or Supabase.");
       return;
     }
     try {
@@ -648,10 +778,10 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
       updateSyncUI(true);
 
       if (uRes.data && uRes.data.length > 0) {
-        const merged = new Map();
-        DEFAULT_USERS.forEach(du => merged.set(du.username.toLowerCase(), du));
-        uRes.data.forEach(cu => merged.set((cu.username || "").toLowerCase(), cu));
-        state.users = Array.from(merged.values());
+        const mergedMap = new Map();
+        DEFAULT_USERS.forEach(du => mergedMap.set((du.username || "").toLowerCase(), du));
+        uRes.data.forEach(cu => mergedMap.set((cu.username || "").toLowerCase(), cu));
+        state.users = Array.from(mergedMap.values());
       } else {
         await sb.from("ufone_users").upsert(DEFAULT_USERS);
       }
@@ -664,10 +794,10 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
       saveLocal();
       if (state.currentUser) renderAll();
       if (showAlert) alert("Supabase Cloud Synced Successfully!");
-    } catch (_) {
+    } catch (e) {
       state.cloudConnected = false;
       updateSyncUI(false);
-      if (showAlert) alert("Supabase tables not ready or offline. Local login still works!");
+      if (showAlert) alert("Supabase tables not ready or offline. Local login & records still work!");
     }
   }
 
@@ -676,8 +806,13 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     const txt = document.getElementById("syncText");
     const lStatus = document.getElementById("loginDbStatus");
     if (dot && txt) {
-      dot.className = ok ? "w-2 h-2 rounded-full bg-emerald-300" : "w-2 h-2 rounded-full bg-amber-300";
-      txt.textContent = ok ? "Supabase Live" : "Local / Setup DB";
+      if (ok) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-300";
+        txt.textContent = "Supabase Live";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-300";
+        txt.textContent = "Local / Setup DB";
+      }
     }
     if (lStatus) {
       lStatus.textContent = ok ? "Supabase Cloud connected" : "Offline/Local login ready";
@@ -685,19 +820,28 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
   }
 
   async function pushSeedToSupabase() {
-    if (!state.cloudConnected || !sb) { openSqlModal(); return; }
-    if (state.retailers.length) await sb.from("ufone_retailers").upsert(state.retailers);
+    if (!state.cloudConnected || !sb) {
+      openSqlModal();
+      return;
+    }
+    const batchSize = 200;
+    for (let i = 0; i < state.retailers.length; i += batchSize) {
+      const chunk = state.retailers.slice(i, i + batchSize);
+      const { error } = await sb.from("ufone_retailers").upsert(chunk);
+      if (error) { alert("Error uploading: " + error.message); return; }
+    }
     await sb.from("ufone_users").upsert(state.users);
     if (state.visits.length) await sb.from("ufone_daily_visits").upsert(state.visits);
     if (state.ledgers.length) await sb.from("ufone_daily_ledger").upsert(state.ledgers);
     if (state.simSales.length) await sb.from("ufone_sim_sales_log").upsert(state.simSales);
-    alert("Synced with Supabase.");
+    alert("Success! All " + state.retailers.length + " retailers & records are synced with Supabase.");
   }
 
   function quickFill(u, p) {
     document.getElementById("loginUser").value = u;
     document.getElementById("loginPass").value = p;
-    document.getElementById("loginError").classList.add("hidden");
+    const err = document.getElementById("loginError");
+    err.classList.add("hidden");
   }
 
   function handleLoginSubmit(e) {
@@ -708,7 +852,7 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     let found = state.users.find(x => (x.username || "").trim().toLowerCase() === u && String(x.password || "").trim() === p);
     if (!found) {
       found = DEFAULT_USERS.find(x => x.username.toLowerCase() === u && x.password === p);
-      if (found) {
+      if (found && !state.users.some(x => x.username.toLowerCase() === u)) {
         state.users.push(found);
         saveLocal();
       }
@@ -717,7 +861,7 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     const err = document.getElementById("loginError");
     if (!found) {
       err.className = "text-xs text-red-600 font-semibold";
-      err.textContent = "Invalid Username or Password! Click 'Reset Default Login' if needed.";
+      err.textContent = "Invalid Username or Password! Check spelling or click 'Reset Default Login'.";
       err.classList.remove("hidden");
       return;
     }
@@ -744,14 +888,23 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     const u = state.currentUser;
     const isAdmin = u.role === "admin";
     document.getElementById("roleBadge").textContent = isAdmin ? "ADMIN" : "RSO";
-    document.getElementById("userSubtitle").textContent = isAdmin ? "Master Admin" : `${u.rso_team} (${u.official_number || ""})`;
+    document.getElementById("userSubtitle").textContent = isAdmin
+      ? "Master Admin — All 5 RSO Teams"
+      : `${u.rso_team} (${u.official_number || ""})`;
 
     const today = new Date().toISOString().split("T")[0];
     document.getElementById("selectedDate").value = today;
     document.getElementById("reportMonth").value = today.slice(0, 7);
 
-    document.getElementById("adminRsoFilter").classList.toggle("hidden", !isAdmin);
-    document.getElementById("nav-admin").classList.toggle("hidden", !isAdmin);
+    const adminFilter = document.getElementById("adminRsoFilter");
+    const navAdmin = document.getElementById("nav-admin");
+    if (isAdmin) {
+      adminFilter.classList.remove("hidden");
+      navAdmin.classList.remove("hidden");
+    } else {
+      adminFilter.classList.add("hidden");
+      navAdmin.classList.add("hidden");
+    }
 
     populateRsoDropdowns();
     renderAll();
@@ -759,9 +912,12 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
 
   function populateRsoDropdowns() {
     const rsoTeams = [...new Set(state.users.filter(x => x.role === "rso").map(x => x.rso_team))];
-    document.getElementById("adminRsoFilter").innerHTML =
-      `<option value="ALL">All RSOs (${state.retailers.length} Retailers)</option>` +
-      rsoTeams.map(t => `<option value="${t}">${t}</option>`).join("");
+    const adminFilter = document.getElementById("adminRsoFilter");
+    adminFilter.innerHTML = `<option value="ALL">All RSOs (${state.retailers.length} Retailers)</option>` +
+      rsoTeams.map(t => {
+        const cnt = state.retailers.filter(r => r.rso_team === t).length;
+        return `<option value="${t}">${t} (${cnt} Shops)</option>`;
+      }).join("");
 
     const ledgerSel = document.getElementById("ledgerRsoSelect");
     const rTeamSel = document.getElementById("rRsoTeam");
@@ -781,7 +937,9 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
 
   function onDateOrFilterChange() {
     const scope = getActiveRsoScope();
-    if (scope !== "ALL") document.getElementById("ledgerRsoSelect").value = scope;
+    if (scope !== "ALL") {
+      document.getElementById("ledgerRsoSelect").value = scope;
+    }
     renderAll();
   }
 
@@ -806,7 +964,9 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     if (state.currentUser.role === "admin") renderAccounts();
   }
 
-  function fmt(n) { return "Rs " + Number(n || 0).toLocaleString(); }
+  function fmt(n) {
+    return "Rs " + Number(n || 0).toLocaleString();
+  }
 
   function renderDashboard() {
     const date = document.getElementById("selectedDate").value;
@@ -830,8 +990,10 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     const totalBank = dayVisits.filter(x => x.payment_mode === "Bank Transaction").reduce((s, x) => s + Number(x.payment_received || 0), 0);
     const totalHlrQty = dayVisits.reduce((s, x) => s + Number(x.hlr_qty || 0), 0);
     const totalHlrAmt = dayVisits.reduce((s, x) => s + Number(x.hlr_amount || 0), 0);
+
     const activeIds = new Set(dayVisits.map(v => v.retailer_id));
     const activeCount = scopedRetailers.filter(r => activeIds.has(r.id)).length;
+    const unactiveCount = scopedRetailers.length - activeCount;
 
     document.getElementById("kpiProvided").textContent = fmt(totalProvided);
     document.getElementById("kpiRemainingLoad").textContent = `Bal Load: ${fmt(totalProvided - totalSent)}`;
@@ -842,10 +1004,13 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     document.getElementById("kpiDeposited").textContent = fmt(totalDeposited);
     document.getElementById("kpiCashInHand").textContent = `Cash in Hand: ${fmt(totalCash - totalDeposited)}`;
     document.getElementById("kpiActive").textContent = activeCount;
-    document.getElementById("kpiUnactive").textContent = scopedRetailers.length - activeCount;
+    document.getElementById("kpiUnactive").textContent = unactiveCount;
     document.getElementById("kpiTotalShops").textContent = `Total Tagged: ${scopedRetailers.length}`;
 
-    const rsoTeams = scope === "ALL" ? [...new Set(state.users.filter(x => x.role === "rso").map(x => x.rso_team))] : [scope];
+    const rsoTeams = scope === "ALL"
+      ? [...new Set(state.users.filter(x => x.role === "rso").map(x => x.rso_team))]
+      : [scope];
+
     document.getElementById("rsoSummaryBody").innerHTML = rsoTeams.map(team => {
       const tShops = state.retailers.filter(r => r.rso_team === team);
       const tVisits = state.visits.filter(v => v.visit_date === date && v.rso_team === team);
@@ -857,57 +1022,77 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
       const bk = tVisits.filter(b => b.payment_mode === "Bank Transaction").reduce((a, b) => a + Number(b.payment_received || 0), 0);
       const hlr = tVisits.reduce((a, b) => a + Number(b.hlr_amount || 0), 0);
       const act = new Set(tVisits.map(v => v.retailer_id)).size;
-      return `<tr>
-        <td class="py-2 pr-2 font-extrabold text-slate-900">${team}</td>
-        <td class="py-2 px-2 text-orange-600">${p.toLocaleString()}</td>
-        <td class="py-2 px-2">${s.toLocaleString()}</td>
-        <td class="py-2 px-2 text-emerald-600">${c.toLocaleString()}</td>
-        <td class="py-2 px-2 text-blue-600">${bk.toLocaleString()}</td>
-        <td class="py-2 px-2 text-indigo-600">${hlr.toLocaleString()}</td>
-        <td class="py-2 px-2 text-purple-600">${dep.toLocaleString()}</td>
-        <td class="py-2 pl-2"><span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">${act}/${tShops.length}</span></td>
-      </tr>`;
+      return `
+        <tr>
+          <td class="py-2 pr-2 font-extrabold text-slate-900">${team}</td>
+          <td class="py-2 px-2 text-orange-600">${p.toLocaleString()}</td>
+          <td class="py-2 px-2">${s.toLocaleString()}</td>
+          <td class="py-2 px-2 text-emerald-600">${c.toLocaleString()}</td>
+          <td class="py-2 px-2 text-blue-600">${bk.toLocaleString()}</td>
+          <td class="py-2 px-2 text-indigo-600">${hlr.toLocaleString()}</td>
+          <td class="py-2 px-2 text-purple-600">${dep.toLocaleString()}</td>
+          <td class="py-2 pl-2"><span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">${act}/${tShops.length}</span></td>
+        </tr>`;
     }).join("");
 
     document.getElementById("visitCountBadge").textContent = `${dayVisits.length} Visits`;
-    document.getElementById("dailyVisitsList").innerHTML = dayVisits.length === 0
-      ? `<div class="text-center py-6 text-xs text-slate-400">No visits logged for ${date}.</div>`
-      : dayVisits.slice().reverse().map(v => `
+    const listEl = document.getElementById("dailyVisitsList");
+    if (dayVisits.length === 0) {
+      listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No visits logged for ${date}. Go to <b>Check-In</b> tab to log a retailer visit.</div>`;
+    } else {
+      listEl.innerHTML = dayVisits.slice().reverse().map(v => `
         <div class="p-3 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between gap-2">
           <div class="space-y-0.5">
             <div class="flex items-center gap-1.5">
               <span class="text-xs font-extrabold text-slate-900">${v.retailer_number}</span>
               <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-orange-100 text-orange-700">${v.rso_team}</span>
+              ${v.bvs_user_id ? `<span class="text-[10px] font-mono text-slate-500">${v.bvs_user_id}</span>` : ""}
             </div>
-            <div class="text-[11px] text-slate-600">Load: <b>${fmt(v.load_sent)}</b> • Paid: <b>${fmt(v.payment_received)}</b> (${v.payment_mode})</div>
+            <div class="text-[11px] text-slate-600">
+              Load: <b>${fmt(v.load_sent)}</b> • Paid: <b>${fmt(v.payment_received)}</b>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${v.payment_mode === 'Cash' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">${v.payment_mode}</span>
+            </div>
+            ${(Number(v.hlr_qty) > 0 || Number(v.sim_sold) > 0 || v.sold_sim_numbers) ? `
+              <div class="text-[10px] text-indigo-700 font-semibold">
+                SIMs: ${v.sim_sold || 0} | HLR: ${v.hlr_qty || 0} QTY (${fmt(v.hlr_amount)})
+                ${v.sold_sim_numbers ? ` | Sold SIMs: <span class="font-mono text-amber-800">${v.sold_sim_numbers}</span>` : ''}
+              </div>` : ""}
           </div>
-          <button onclick="deleteVisit('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-xs font-bold text-rose-600">✕</button>
-        </div>`).join("");
+          <div class="flex gap-1.5">
+            <button onclick="editVisit('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border text-xs font-bold text-slate-700">Edit</button>
+            <button onclick="deleteVisit('${v.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-xs font-bold text-rose-600">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
   }
 
   async function saveDailyLedger() {
     const date = document.getElementById("selectedDate").value;
     const rso = document.getElementById("ledgerRsoSelect").value;
-    const record = {
-      id: `${date}_${rso}`,
-      ledger_date: date,
-      rso_team: rso,
-      load_provided: Number(document.getElementById("ledgerLoadProvided").value || 0),
-      cash_deposited: Number(document.getElementById("ledgerCashDeposited").value || 0),
-      notes: document.getElementById("ledgerNote").value.trim()
-    };
-    const idx = state.ledgers.findIndex(x => x.id === record.id);
-    if (idx >= 0) state.ledgers[idx] = record; else state.ledgers.push(record);
+    const provided = Number(document.getElementById("ledgerLoadProvided").value || 0);
+    const deposited = Number(document.getElementById("ledgerCashDeposited").value || 0);
+    const notes = document.getElementById("ledgerNote").value.trim();
+
+    const id = `${date}_${rso}`;
+    const record = { id, ledger_date: date, rso_team: rso, load_provided: provided, cash_deposited: deposited, notes };
+    const idx = state.ledgers.findIndex(x => x.id === id);
+    if (idx >= 0) state.ledgers[idx] = record;
+    else state.ledgers.push(record);
+
     saveLocal();
     renderAll();
-    if (state.cloudConnected && sb) await sb.from("ufone_daily_ledger").upsert(record);
+    if (state.cloudConnected && sb) {
+      await sb.from("ufone_daily_ledger").upsert(record);
+    }
     alert(`Saved daily ledger for ${rso} (${date})`);
   }
 
   function setStatusFilter(st) {
     state.statusFilter = st;
     ["ALL", "ACTIVE", "UNACTIVE"].forEach(k => {
-      document.getElementById("flt-" + k).className = k === st
+      const btn = document.getElementById("flt-" + k);
+      btn.className = k === st
         ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-600 text-white"
         : "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600";
     });
@@ -918,7 +1103,9 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     const date = document.getElementById("selectedDate").value;
     const scope = getActiveRsoScope();
     const q = document.getElementById("retailerSearch").value.trim().toLowerCase();
-    const activeSet = new Set(state.visits.filter(v => v.visit_date === date).map(v => v.retailer_id));
+    const dayVisits = state.visits.filter(v => v.visit_date === date);
+    const activeSet = new Set(dayVisits.map(v => v.retailer_id));
+
     let list = state.retailers.filter(r => scope === "ALL" || r.rso_team === scope);
     if (q) {
       list = list.filter(r =>
@@ -931,20 +1118,50 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     if (state.statusFilter === "ACTIVE") list = list.filter(r => activeSet.has(r.id));
     if (state.statusFilter === "UNACTIVE") list = list.filter(r => !activeSet.has(r.id));
 
-    document.getElementById("retailerListCount").textContent = `Showing ${list.length} retailers`;
-    document.getElementById("retailersContainer").innerHTML = list.slice(0, 120).map(r => {
+    document.getElementById("retailerListCount").textContent = `Showing ${list.length} retailers (Date: ${date})`;
+
+    const shown = list.slice(0, 120);
+    document.getElementById("retailersContainer").innerHTML = shown.map(r => {
       const isActive = activeSet.has(r.id);
-      return `<div class="bg-white p-3.5 rounded-2xl shadow-sm border ${isActive ? 'border-emerald-200' : 'border-slate-100'} flex items-center justify-between gap-2">
-        <div>
-          <div class="font-extrabold text-sm text-slate-900">${r.retailer_number} <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100">${r.rso_team}</span></div>
-          <div class="text-[11px] text-slate-500">BVS: ${r.bvs_user_id || '-'} • SIM: ${r.sim_qty || 0} • HLR: ${r.hlr_qty || 0}</div>
+      const rVisits = dayVisits.filter(v => v.retailer_id === r.id);
+      const todayLoad = rVisits.reduce((s, x) => s + Number(x.load_sent || 0), 0);
+      const soldCount = state.simSales.filter(s => s.retailer_id === r.id).length;
+      return `
+        <div class="bg-white p-3.5 rounded-2xl shadow-sm border ${isActive ? 'border-emerald-200' : 'border-slate-100'} space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-sm font-extrabold text-slate-900">${r.retailer_number}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'}">
+                  ${isActive ? '● ACTIVE' : '○ UNACTIVE'}
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${r.rso_team}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                Retailer ID / BVS: <b class="text-slate-700">${r.bvs_user_id || r.retailer_number}</b>
+                ${r.shop_name ? ` • ${r.shop_name}` : ''}
+              </div>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="openRetailerModal('${r.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Edit / Sold</button>
+              <button onclick="openVisitModal('${r.id}')" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm">
+                + Visit
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+            <div class="flex gap-3 flex-wrap">
+              <span>SIM Stock: <b class="text-slate-800">${r.sim_qty || 0}</b></span>
+              <span>Sold SIMs: <b class="text-amber-700">${soldCount}</b></span>
+              <span>HLR Stock: <b class="text-indigo-600">${r.hlr_qty || 0} QTY</b></span>
+            </div>
+            ${isActive ? `<span class="font-bold text-emerald-700">Today Uload: ${fmt(todayLoad)}</span>` : ''}
+          </div>
+          ${r.sim_numbers ? `<div class="text-[10px] font-mono bg-slate-50 px-2.5 py-1.5 rounded-lg text-slate-600 break-all">Tagged SIMs: ${r.sim_numbers}</div>` : ''}
         </div>
-        <div class="flex gap-1.5">
-          <button onclick="openRetailerModal('${r.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">Edit</button>
-          <button onclick="openVisitModal('${r.id}')" class="px-3 py-1.5 rounded-xl bg-orange-600 text-white text-xs font-bold">+ Visit</button>
-        </div>
-      </div>`;
-    }).join("");
+      `;
+    }).join("") + (list.length > 120 ? `<div class="text-center text-xs text-slate-500 py-2">Showing first 120 of ${list.length}. Use search box above to find any number instantly.</div>` : "");
   }
 
   function openVisitModal(retailerId) {
@@ -953,7 +1170,7 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     document.getElementById("vEditVisitId").value = "";
     document.getElementById("vRetailerId").value = r.id;
     document.getElementById("vModalTitle").textContent = r.retailer_number;
-    document.getElementById("vModalSub").textContent = `RSO: ${r.rso_team} | BVS: ${r.bvs_user_id || "-"}`;
+    document.getElementById("vModalSub").textContent = `RSO: ${r.rso_team} | Retailer ID: ${r.bvs_user_id || r.retailer_number}`;
     document.getElementById("vLoadAmount").value = "";
     document.getElementById("vPayMode").value = "Cash";
     document.getElementById("vPayReceived").value = "";
@@ -962,18 +1179,103 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     document.getElementById("vHlrAmount").value = "0";
     document.getElementById("vNotes").value = "";
     document.getElementById("vSoldSimNumbers").value = "";
+
+    const simList = (r.sim_numbers || "").split(/[,
+]+/).map(s => s.trim()).filter(Boolean);
+    const box = document.getElementById("vTaggedSimBox");
+    const chips = document.getElementById("vTaggedSimChips");
+    if (simList.length > 0) {
+      box.classList.remove("hidden");
+      chips.innerHTML = simList.map(sim => `
+        <button type="button" onclick="toggleSoldSimChip('${sim.replace(/'/g, "\'")}')"
+          class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-[11px] font-mono font-bold text-amber-900 hover:bg-amber-100">
+          ${sim} (Sold?)
+        </button>
+      `).join("");
+    } else {
+      box.classList.add("hidden");
+      chips.innerHTML = "";
+    }
+
+    document.getElementById("visitModal").classList.remove("hidden");
+  }
+
+  function toggleSoldSimChip(simNum) {
+    const inp = document.getElementById("vSoldSimNumbers");
+    const current = inp.value.split(/[,
+]+/).map(s => s.trim()).filter(Boolean);
+    if (!current.includes(simNum)) {
+      current.push(simNum);
+      inp.value = current.join(", ");
+    }
+  }
+
+  function editVisit(visitId) {
+    const v = state.visits.find(x => x.id === visitId);
+    if (!v) return;
+    document.getElementById("vEditVisitId").value = v.id;
+    document.getElementById("vRetailerId").value = v.retailer_id;
+    document.getElementById("vModalTitle").textContent = v.retailer_number + " (Edit)";
+    document.getElementById("vModalSub").textContent = `RSO: ${v.rso_team} | Date: ${v.visit_date}`;
+    document.getElementById("vLoadAmount").value = v.load_sent;
+    document.getElementById("vPayMode").value = v.payment_mode;
+    document.getElementById("vPayReceived").value = v.payment_received;
+    document.getElementById("vSimSold").value = v.sim_sold || 0;
+    document.getElementById("vHlrQty").value = v.hlr_qty || 0;
+    document.getElementById("vHlrAmount").value = v.hlr_amount || 0;
+    document.getElementById("vSoldSimNumbers").value = v.sold_sim_numbers || "";
+    document.getElementById("vNotes").value = v.notes || "";
+    document.getElementById("vTaggedSimBox").classList.add("hidden");
     document.getElementById("visitModal").classList.remove("hidden");
   }
 
   async function saveVisitEntry() {
-    const r = state.retailers.find(x => x.id === document.getElementById("vRetailerId").value);
+    const editId = document.getElementById("vEditVisitId").value;
+    const retailerId = document.getElementById("vRetailerId").value;
+    const r = state.retailers.find(x => x.id === retailerId);
     if (!r) return;
     const date = document.getElementById("selectedDate").value;
+
     const loadSent = Number(document.getElementById("vLoadAmount").value || 0);
     const payMode = document.getElementById("vPayMode").value;
-    const payRec = document.getElementById("vPayReceived").value !== "" ? Number(document.getElementById("vPayReceived").value) : loadSent;
+    const payRec = document.getElementById("vPayReceived").value !== ""
+      ? Number(document.getElementById("vPayReceived").value)
+      : loadSent;
+    const simSold = Number(document.getElementById("vSimSold").value || 0);
+    const hlrQty = Number(document.getElementById("vHlrQty").value || 0);
+    const hlrAmt = Number(document.getElementById("vHlrAmount").value || 0);
+    const soldSimStr = document.getElementById("vSoldSimNumbers").value.trim();
+    const notes = document.getElementById("vNotes").value.trim();
+
+    const soldSimsArr = soldSimStr.split(/[,
+]+/).map(s => s.trim()).filter(Boolean);
+    const newSales = [];
+
+    if (soldSimsArr.length > 0) {
+      let remainingSims = (r.sim_numbers || "").split(/[,
+]+/).map(s => s.trim()).filter(Boolean);
+      soldSimsArr.forEach((simNo, idx) => {
+        remainingSims = remainingSims.filter(x => x.toLowerCase() !== simNo.toLowerCase());
+        const saleRec = {
+          id: "sim_sale_" + Date.now() + "_" + idx,
+          sale_date: date,
+          rso_team: r.rso_team,
+          retailer_id: r.id,
+          retailer_number: r.retailer_number,
+          bvs_user_id: r.bvs_user_id || r.retailer_number,
+          sim_number: simNo,
+          sold_by: state.currentUser ? state.currentUser.username : "Retailer",
+          remarks: notes || "Sold during visit"
+        };
+        state.simSales.unshift(saleRec);
+        newSales.push(saleRec);
+      });
+      r.sim_numbers = remainingSims.join(", ");
+      r.sim_qty = Math.max(0, Number(r.sim_qty || 0) - soldSimsArr.length);
+    }
+
     const visitObj = {
-      id: "vis_" + Date.now(),
+      id: editId || ("vis_" + Date.now()),
       visit_date: date,
       rso_team: r.rso_team,
       retailer_id: r.id,
@@ -982,30 +1284,49 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
       load_sent: loadSent,
       payment_mode: payMode,
       payment_received: payRec,
-      sim_sold: Number(document.getElementById("vSimSold").value || 0),
-      sold_sim_numbers: document.getElementById("vSoldSimNumbers").value.trim(),
-      hlr_qty: Number(document.getElementById("vHlrQty").value || 0),
-      hlr_amount: Number(document.getElementById("vHlrAmount").value || 0),
-      notes: document.getElementById("vNotes").value.trim()
+      sim_sold: simSold,
+      sold_sim_numbers: soldSimStr,
+      hlr_qty: hlrQty,
+      hlr_amount: hlrAmt,
+      notes
     };
-    state.visits.push(visitObj);
+
+    if (editId) {
+      const idx = state.visits.findIndex(x => x.id === editId);
+      if (idx >= 0) state.visits[idx] = visitObj;
+    } else {
+      state.visits.push(visitObj);
+    }
+
     saveLocal();
     closeModal("visitModal");
     renderAll();
-    if (state.cloudConnected && sb) await sb.from("ufone_daily_visits").upsert(visitObj);
+
+    if (state.cloudConnected && sb) {
+      await sb.from("ufone_daily_visits").upsert(visitObj);
+      if (soldSimsArr.length > 0) {
+        await sb.from("ufone_retailers").upsert(r);
+        await sb.from("ufone_sim_sales_log").upsert(newSales);
+      }
+    }
   }
 
   async function deleteVisit(id) {
+    if (!confirm("Delete this visit record?")) return;
     state.visits = state.visits.filter(x => x.id !== id);
     saveLocal();
     renderAll();
-    if (state.cloudConnected && sb) await sb.from("ufone_daily_visits").delete().eq("id", id);
+    if (state.cloudConnected && sb) {
+      await sb.from("ufone_daily_visits").delete().eq("id", id);
+    }
   }
 
   function openRetailerModal(id = "") {
     document.getElementById("rEditId").value = id;
+    document.getElementById("rDirectSoldSim").value = "";
     if (id) {
       const r = state.retailers.find(x => x.id === id);
+      document.getElementById("rModalTitle").textContent = "Edit Retailer, Stock & Sold SIM";
       document.getElementById("rRsoTeam").value = r.rso_team;
       document.getElementById("rNumber").value = r.retailer_number;
       document.getElementById("rBvsId").value = r.bvs_user_id || "";
@@ -1014,6 +1335,7 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
       document.getElementById("rHlrQty").value = r.hlr_qty || 0;
       document.getElementById("rSimNumbers").value = r.sim_numbers || "";
     } else {
+      document.getElementById("rModalTitle").textContent = "Add New Retailer";
       document.getElementById("rNumber").value = "";
       document.getElementById("rBvsId").value = "";
       document.getElementById("rShopName").value = "";
@@ -1024,15 +1346,58 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     document.getElementById("retailerModal").classList.remove("hidden");
   }
 
+  async function markRetailerSimSoldDirect() {
+    const id = document.getElementById("rEditId").value;
+    const simInput = document.getElementById("rDirectSoldSim");
+    const simNo = simInput.value.trim();
+    if (!simNo) { alert("Please enter the Sold SIM number."); return; }
+
+    const team = document.getElementById("rRsoTeam").value;
+    const num = document.getElementById("rNumber").value.trim();
+    const bvs = document.getElementById("rBvsId").value.trim();
+    const date = document.getElementById("selectedDate").value || new Date().toISOString().split("T")[0];
+
+    let simList = document.getElementById("rSimNumbers").value.split(/[,
+]+/).map(s => s.trim()).filter(Boolean);
+    simList = simList.filter(x => x.toLowerCase() !== simNo.toLowerCase());
+    document.getElementById("rSimNumbers").value = simList.join(", ");
+
+    const curQty = Number(document.getElementById("rSimQty").value || 0);
+    document.getElementById("rSimQty").value = Math.max(0, curQty - 1);
+
+    const saleRec = {
+      id: "sim_sale_" + Date.now(),
+      sale_date: date,
+      rso_team: team,
+      retailer_id: id || ("ret_" + num),
+      retailer_number: num,
+      bvs_user_id: bvs || num,
+      sim_number: simNo,
+      sold_by: state.currentUser ? state.currentUser.username : "Retailer",
+      remarks: "Sold by Retailer"
+    };
+    state.simSales.unshift(saleRec);
+    simInput.value = "";
+    saveLocal();
+
+    await saveRetailer();
+    if (state.cloudConnected && sb) {
+      await sb.from("ufone_sim_sales_log").upsert(saleRec);
+    }
+    alert(`SIM ${simNo} marked SOLD under Retailer ID (${bvs || num}) and added to SIM Sold report.`);
+  }
+
   async function saveRetailer() {
     const id = document.getElementById("rEditId").value;
     const team = document.getElementById("rRsoTeam").value;
     const num = document.getElementById("rNumber").value.trim();
-    if (!num) return alert("Retailer number required");
+    if (!num) { alert("Retailer number is required"); return; }
+
+    const userObj = state.users.find(u => u.rso_team === team);
     const rec = {
       id: id || ("ret_" + Date.now()),
       rso_team: team,
-      rso_official_number: "",
+      rso_official_number: userObj ? userObj.official_number : "",
       retailer_number: num,
       bvs_user_id: document.getElementById("rBvsId").value.trim(),
       shop_name: document.getElementById("rShopName").value.trim(),
@@ -1040,64 +1405,166 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
       hlr_qty: Number(document.getElementById("rHlrQty").value || 0),
       sim_numbers: document.getElementById("rSimNumbers").value.trim()
     };
+
     if (id) {
       const idx = state.retailers.findIndex(x => x.id === id);
       if (idx >= 0) state.retailers[idx] = rec;
     } else {
       state.retailers.unshift(rec);
     }
+
     saveLocal();
     closeModal("retailerModal");
     renderAll();
-    if (state.cloudConnected && sb) await sb.from("ufone_retailers").upsert(rec);
+    if (state.cloudConnected && sb) {
+      await sb.from("ufone_retailers").upsert(rec);
+    }
   }
 
   function renderSimSoldReport() {
-    document.getElementById("simSoldTotalBadge").textContent = state.simSales.length;
-    document.getElementById("simSoldList").innerHTML = state.simSales.length
-      ? state.simSales.map(s => `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold">SIM: ${s.sim_number} • ID: ${s.bvs_user_id || s.retailer_number} • ${s.rso_team}</div>`).join("")
-      : `<div class="text-center py-4 text-xs text-slate-400">No sold SIMs recorded yet.</div>`;
+    const scope = getActiveRsoScope();
+    const q = (document.getElementById("simSoldSearch")?.value || "").trim().toLowerCase();
+
+    let rows = state.simSales.filter(s => scope === "ALL" || s.rso_team === scope);
+    if (q) {
+      rows = rows.filter(s =>
+        (s.sim_number || "").toLowerCase().includes(q) ||
+        (s.bvs_user_id || "").toLowerCase().includes(q) ||
+        (s.retailer_number || "").toLowerCase().includes(q) ||
+        (s.retailer_id || "").toLowerCase().includes(q) ||
+        (s.rso_team || "").toLowerCase().includes(q) ||
+        (s.sold_by || "").toLowerCase().includes(q)
+      );
+    }
+
+    document.getElementById("simSoldTotalBadge").textContent = rows.length;
+    const container = document.getElementById("simSoldList");
+    if (!rows.length) {
+      container.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">No sold SIMs recorded yet. Edit a retailer or do a visit check-in to mark a tagged SIM as Sold.</div>`;
+      return;
+    }
+
+    container.innerHTML = rows.map(s => `
+      <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200 flex items-center justify-between gap-2 text-xs">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-mono font-extrabold text-[11px]">SIM: ${s.sim_number}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-bold text-[10px]">Retailer ID: ${s.bvs_user_id || s.retailer_number}</span>
+            <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 font-bold text-[10px]">${s.rso_team}</span>
+          </div>
+          <div class="text-[11px] text-slate-600">
+            Shop No: <b>${s.retailer_number}</b> • Sold By: <b>${s.sold_by || 'Retailer'}</b> • Date: <b>${s.sale_date}</b>
+          </div>
+        </div>
+        <button onclick="deleteSimSale('${s.id}')" class="px-2 py-1 rounded-lg bg-white border text-[11px] font-bold text-rose-600">✕</button>
+      </div>
+    `).join("");
   }
 
-  function openBulkModal() { document.getElementById("bulkModal").classList.remove("hidden"); }
+  async function deleteSimSale(id) {
+    if (!confirm("Remove this sold SIM entry?")) return;
+    state.simSales = state.simSales.filter(x => x.id !== id);
+    saveLocal();
+    renderSimSoldReport();
+    if (state.cloudConnected && sb) {
+      await sb.from("ufone_sim_sales_log").delete().eq("id", id);
+    }
+  }
+
+  function openBulkModal() {
+    document.getElementById("bulkText").value = "";
+    document.getElementById("bulkModal").classList.remove("hidden");
+  }
 
   async function processBulkImport() {
-    const lines = document.getElementById("bulkText").value.split("\n").map(l => l.trim()).filter(Boolean);
+    const lines = document.getElementById("bulkText").value.split("
+").map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return;
+    const added = [];
     lines.forEach((line, i) => {
-      const [team, num, bvs] = line.split(/[,\t]+/).map(s => s.trim());
-      if (team && num) {
-        state.retailers.unshift({
+      const parts = line.split(/[,	]+/).map(s => s.trim());
+      if (parts.length >= 2) {
+        const team = parts[0].toUpperCase();
+        const num = parts[1];
+        const bvs = parts[2] || "";
+        const rec = {
           id: "ret_b_" + Date.now() + "_" + i,
-          rso_team: team.toUpperCase(),
+          rso_team: team,
           rso_official_number: "",
           retailer_number: num,
-          bvs_user_id: bvs || "",
+          bvs_user_id: bvs,
           shop_name: "",
           sim_qty: 0,
           sim_numbers: "",
           hlr_qty: 0
-        });
+        };
+        state.retailers.unshift(rec);
+        added.push(rec);
       }
     });
     saveLocal();
     closeModal("bulkModal");
     renderAll();
+    if (state.cloudConnected && sb && added.length) {
+      await sb.from("ufone_retailers").upsert(added);
+    }
+    alert(`Imported ${added.length} retailers!`);
   }
 
   function renderMonthlyReport() {
     const month = document.getElementById("reportMonth").value;
-    const mVisits = state.visits.filter(v => (v.visit_date || "").startsWith(month));
-    document.getElementById("mActiveCount").textContent = new Set(mVisits.map(v => v.retailer_id)).size;
-    document.getElementById("mUnactiveCount").textContent = Math.max(0, state.retailers.length - new Set(mVisits.map(v => v.retailer_id)).size);
-    document.getElementById("mTotalLoad").textContent = fmt(mVisits.reduce((s, x) => s + Number(x.load_sent || 0), 0));
+    const scope = getActiveRsoScope();
+    const q = document.getElementById("monthlySearch").value.trim().toLowerCase();
+
+    let shops = state.retailers.filter(r => scope === "ALL" || r.rso_team === scope);
+    if (q) {
+      shops = shops.filter(r =>
+        (r.retailer_number || "").toLowerCase().includes(q) ||
+        (r.bvs_user_id || "").toLowerCase().includes(q)
+      );
+    }
+
+    const mVisits = state.visits.filter(v => (v.visit_date || "").startsWith(month) && (scope === "ALL" || v.rso_team === scope));
+    const totalMonthLoad = mVisits.reduce((s, x) => s + Number(x.load_sent || 0), 0);
+
+    const rowsHtml = shops.slice(0, 150).map(r => {
+      const rv = mVisits.filter(v => v.retailer_id === r.id);
+      const isAct = rv.length > 0;
+      const days = new Set(rv.map(v => v.visit_date)).size;
+      const load = rv.reduce((s, x) => s + Number(x.load_sent || 0), 0);
+      return `
+        <div class="bg-white p-3 rounded-xl border border-slate-100 flex items-center justify-between text-xs">
+          <div>
+            <div class="font-extrabold text-slate-900">${r.retailer_number} <span class="text-[10px] font-normal text-slate-500">(${r.rso_team})</span></div>
+            <div class="text-[11px] text-slate-500">BVS: ${r.bvs_user_id || 'N/A'} • Days Visited: <b>${days}</b></div>
+          </div>
+          <div class="text-right">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isAct ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'}">
+              ${isAct ? 'ACTIVE' : 'UNACTIVE'}
+            </span>
+            <div class="font-bold text-slate-800 mt-1">${fmt(load)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const allActiveCnt = shops.filter(r => mVisits.some(v => v.retailer_id === r.id)).length;
+    document.getElementById("mActiveCount").textContent = allActiveCnt;
+    document.getElementById("mUnactiveCount").textContent = shops.length - allActiveCnt;
+    document.getElementById("mTotalLoad").textContent = fmt(totalMonthLoad);
+    document.getElementById("monthlyReportList").innerHTML = rowsHtml;
   }
 
   function renderAccounts() {
     document.getElementById("accountsList").innerHTML = state.users.map(u => `
       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
-        <div><b>${u.username}</b> (${u.role}) • Team: ${u.rso_team} • Pass: <b>${u.password}</b></div>
-        <button onclick="openAccountModal('${u.id}')" class="px-3 py-1.5 rounded-lg bg-white border font-bold">Edit</button>
-      </div>`).join("");
+        <div>
+          <div class="font-extrabold text-slate-900">${u.username} <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-700 uppercase">${u.role}</span></div>
+          <div class="text-[11px] text-slate-500">Team: <b>${u.rso_team}</b> | Official: ${u.official_number || 'N/A'} | Pass: <b>${u.password}</b></div>
+        </div>
+        <button onclick="openAccountModal('${u.id}')" class="px-3 py-1.5 rounded-lg bg-white border font-bold text-slate-700">Edit</button>
+      </div>
+    `).join("");
   }
 
   function openAccountModal(id = "") {
@@ -1121,15 +1588,20 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     const id = document.getElementById("accEditId").value;
     const username = document.getElementById("accUsername").value.trim();
     const password = document.getElementById("accPassword").value.trim();
-    if (!username || !password) return alert("Username & Password required");
+    const team = document.getElementById("accTeamName").value.trim().toUpperCase() || "RSO";
+    const num = document.getElementById("accOfficialNum").value.trim();
+    if (!username || !password) { alert("Username & Password required"); return; }
+
+    const existing = id ? state.users.find(x => x.id === id) : null;
     const obj = {
       id: id || ("u_" + Date.now()),
       username,
       password,
-      role: "rso",
-      rso_team: document.getElementById("accTeamName").value.trim().toUpperCase() || "RSO",
-      official_number: document.getElementById("accOfficialNum").value.trim()
+      role: existing ? existing.role : "rso",
+      rso_team: existing && existing.role === "admin" ? "ALL" : team,
+      official_number: num
     };
+
     if (id) {
       const idx = state.users.findIndex(x => x.id === id);
       if (idx >= 0) state.users[idx] = obj;
@@ -1140,14 +1612,22 @@ alter table public.ufone_sim_sales_log disable row level security;</pre>
     populateRsoDropdowns();
     renderAccounts();
     closeModal("accountModal");
-    if (state.cloudConnected && sb) await sb.from("ufone_users").upsert(obj);
+    if (state.cloudConnected && sb) {
+      await sb.from("ufone_users").upsert(obj);
+    }
   }
 
-  function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-  function openSqlModal() { document.getElementById("sqlModal").classList.remove("hidden"); }
+  function closeModal(id) {
+    document.getElementById(id).classList.add("hidden");
+  }
+
+  function openSqlModal() {
+    document.getElementById("sqlModal").classList.remove("hidden");
+  }
+
   function copySql() {
     navigator.clipboard.writeText(document.getElementById("sqlCodeBlock").textContent);
-    alert("SQL Script copied!");
+    alert("SQL Script copied! Paste and run it in your Supabase SQL Editor.");
   }
 
   loadLocal();
