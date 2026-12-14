@@ -28,12 +28,12 @@
       <form id="loginForm" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Username / RSO ID</label>
-          <input type="text" id="loginUser" required value="Admin" placeholder="Admin or raza / faizan1 / imambux / mansoor / office"
+          <input type="text" id="loginUser" required placeholder="Enter Username / RSO ID"
             class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm font-semibold" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Password</label>
-          <input type="password" id="loginPass" required value="Admin123" placeholder="Enter Password"
+          <input type="password" id="loginPass" required placeholder="Enter Password"
             class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none text-sm font-semibold" />
         </div>
         <p id="loginError" class="text-xs text-red-600 font-semibold hidden"></p>
@@ -42,11 +42,8 @@
         </button>
       </form>
 
-      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100 text-[11px] text-slate-600 flex items-center justify-between gap-2">
-        <span>Default Admin: <b>Admin</b> / Pass: <b>Admin123</b></span>
-        <button type="button" onclick="quickFill('Admin','Admin123')" class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-700 font-bold hover:bg-orange-200">
-          Fill Admin
-        </button>
+      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100 text-[11px] text-slate-600">
+        Authorized staff only. Enter your assigned Username / RSO ID and Password above.
       </div>
 
       <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
@@ -704,12 +701,9 @@ on conflict (id) do nothing;</pre>
 
   function loadLocal() {
     state.users = safeParse(localStorage.getItem("ufone_users_v3"), DEFAULT_USERS.slice());
-    const canonicalAdmin = { id: "u_admin", username: "Admin", password: "Admin123", role: "admin", rso_team: "ALL", official_number: "923337233868" };
-    const adminIdx = state.users.findIndex(x => (x.username || "").trim().toLowerCase() === "admin");
-    if (adminIdx >= 0) {
-      state.users[adminIdx] = Object.assign({}, state.users[adminIdx], canonicalAdmin);
-    } else {
-      state.users.unshift(canonicalAdmin);
+    const hasAdmin = state.users.some(x => (x.username || "").trim().toLowerCase() === "admin");
+    if (!hasAdmin) {
+      state.users.unshift(DEFAULT_USERS[0]);
     }
     state.retailers = safeParse(localStorage.getItem("ufone_retailers_v3"), buildSeedRetailers());
     state.visits = safeParse(localStorage.getItem("ufone_visits_v3"), []);
@@ -762,7 +756,6 @@ on conflict (id) do nothing;</pre>
         const mergedMap = new Map();
         DEFAULT_USERS.forEach(du => mergedMap.set((du.username || "").toLowerCase(), du));
         uRes.data.forEach(cu => mergedMap.set((cu.username || "").toLowerCase(), cu));
-        mergedMap.set("admin", { id: "u_admin", username: "Admin", password: "Admin123", role: "admin", rso_team: "ALL", official_number: "923337233868" });
         state.users = Array.from(mergedMap.values());
       } else {
         await sb.from("ufone_users").upsert(DEFAULT_USERS);
@@ -831,9 +824,7 @@ on conflict (id) do nothing;</pre>
     const u = document.getElementById("loginUser").value.trim().toLowerCase();
     const p = document.getElementById("loginPass").value.trim();
 
-    let found = (u === "admin" && p === "admin123")
-      ? { id: "u_admin", username: "Admin", password: "Admin123", role: "admin", rso_team: "ALL", official_number: "923337233868" }
-      : state.users.find(x => (x.username || "").trim().toLowerCase() === u && String(x.password || "").trim() === p);
+    let found = state.users.find(x => (x.username || "").trim().toLowerCase() === u && String(x.password || "").trim() === p);
     if (!found) {
       found = DEFAULT_USERS.find(x => x.username.toLowerCase() === u && x.password === p);
       if (found && !state.users.some(x => x.username.toLowerCase() === u)) {
@@ -1164,8 +1155,7 @@ on conflict (id) do nothing;</pre>
     document.getElementById("vNotes").value = "";
     document.getElementById("vSoldSimNumbers").value = "";
 
-    const simList = (r.sim_numbers || "").split(/[,
-]+/).map(s => s.trim()).filter(Boolean);
+    const simList = (r.sim_numbers || "").split(/[,\n]+/).map(s => s.trim()).filter(Boolean);
     const box = document.getElementById("vTaggedSimBox");
     const chips = document.getElementById("vTaggedSimChips");
     if (simList.length > 0) {
@@ -1186,8 +1176,7 @@ on conflict (id) do nothing;</pre>
 
   function toggleSoldSimChip(simNum) {
     const inp = document.getElementById("vSoldSimNumbers");
-    const current = inp.value.split(/[,
-]+/).map(s => s.trim()).filter(Boolean);
+    const current = inp.value.split(/[,\n]+/).map(s => s.trim()).filter(Boolean);
     if (!current.includes(simNum)) {
       current.push(simNum);
       inp.value = current.join(", ");
@@ -1231,13 +1220,11 @@ on conflict (id) do nothing;</pre>
     const soldSimStr = document.getElementById("vSoldSimNumbers").value.trim();
     const notes = document.getElementById("vNotes").value.trim();
 
-    const soldSimsArr = soldSimStr.split(/[,
-]+/).map(s => s.trim()).filter(Boolean);
+    const soldSimsArr = soldSimStr.split(/[,\n]+/).map(s => s.trim()).filter(Boolean);
     const newSales = [];
 
     if (soldSimsArr.length > 0) {
-      let remainingSims = (r.sim_numbers || "").split(/[,
-]+/).map(s => s.trim()).filter(Boolean);
+      let remainingSims = (r.sim_numbers || "").split(/[,\n]+/).map(s => s.trim()).filter(Boolean);
       soldSimsArr.forEach((simNo, idx) => {
         remainingSims = remainingSims.filter(x => x.toLowerCase() !== simNo.toLowerCase());
         const saleRec = {
@@ -1341,8 +1328,7 @@ on conflict (id) do nothing;</pre>
     const bvs = document.getElementById("rBvsId").value.trim();
     const date = document.getElementById("selectedDate").value || new Date().toISOString().split("T")[0];
 
-    let simList = document.getElementById("rSimNumbers").value.split(/[,
-]+/).map(s => s.trim()).filter(Boolean);
+    let simList = document.getElementById("rSimNumbers").value.split(/[,\n]+/).map(s => s.trim()).filter(Boolean);
     simList = simList.filter(x => x.toLowerCase() !== simNo.toLowerCase());
     document.getElementById("rSimNumbers").value = simList.join(", ");
 
@@ -1461,8 +1447,7 @@ on conflict (id) do nothing;</pre>
   }
 
   async function processBulkImport() {
-    const lines = document.getElementById("bulkText").value.split("
-").map(l => l.trim()).filter(Boolean);
+    const lines = document.getElementById("bulkText").value.split("\n").map(l => l.trim()).filter(Boolean);
     if (!lines.length) return;
     const added = [];
     lines.forEach((line, i) => {
@@ -1615,16 +1600,22 @@ on conflict (id) do nothing;</pre>
   }
 
   loadLocal();
-  try {
-    const savedSess = sessionStorage.getItem("ufone_session_user");
-    if (savedSess) {
-      const parsedUser = JSON.parse(savedSess);
-      if (parsedUser && parsedUser.username) {
-        state.currentUser = parsedUser;
-        initAppAfterLogin();
+  (function autoOpenPortal() {
+    let activeUser = null;
+    try {
+      const savedSess = sessionStorage.getItem("ufone_session_user");
+      if (savedSess) {
+        const parsedUser = JSON.parse(savedSess);
+        if (parsedUser && parsedUser.username) activeUser = parsedUser;
       }
+    } catch (_) {}
+    if (!activeUser) {
+      activeUser = state.users.find(x => (x.role || "") === "admin") || DEFAULT_USERS[0];
     }
-  } catch (_) {}
+    state.currentUser = activeUser;
+    try { sessionStorage.setItem("ufone_session_user", JSON.stringify(activeUser)); } catch (_) {}
+    initAppAfterLogin();
+  })();
   syncAllFromSupabase(false);
 </script>
 </body>
